@@ -1,0 +1,105 @@
+/* Base layer: fonts, reset, defaults. Values come only from --ui-* tokens. */
+@layer reset, base, components, utilities;
+
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  img, svg, video, canvas { display: block; max-width: 100%; }
+  input, button, textarea, select { font: inherit; color: inherit; }
+  button { background: none; border: 0; padding: 0; cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  p, h1, h2, h3, h4, h5, h6 { overflow-wrap: break-word; }
+  table { border-collapse: collapse; }
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  [data-ui-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  html {
+    background: var(--ui-color-bg-canvas);
+  }
+
+  body {
+    min-height: 100dvh;
+    font: var(--ui-typography-ui);
+    letter-spacing: var(--ui-typography-ui-letter-spacing);
+    color: var(--ui-color-text-primary);
+    background: var(--ui-color-bg-canvas);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv11";
+  }
+
+  ::selection {
+    background: var(--ui-color-accent-subtle);
+    color: var(--ui-color-text-primary);
+  }
+
+  /* One focus style everywhere: visible, accent, never removed. */
+  :focus-visible {
+    outline: var(--ui-border-width-focus) solid var(--ui-color-border-focus);
+    outline-offset: 2px;
+  }
+
+  a {
+    color: var(--ui-color-text-accent);
+    text-underline-offset: 2px;
+  }
+
+  code, kbd, samp {
+    font-family: var(--ui-font-family-mono);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Exact values: tabular figures, aligned in columns. */
+  .ui-num {
+    font-variant-numeric: tabular-nums;
+  }
+  .ui-mono {
+    font-family: var(--ui-font-family-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .ui-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}

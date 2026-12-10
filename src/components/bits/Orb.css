@@ -1,0 +1,18 @@
+/* In the site's base layer, so the page's component styles can place it. */
+@layer base {
+  .orb-container {
+    position: relative;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+  
+  .orb-canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}

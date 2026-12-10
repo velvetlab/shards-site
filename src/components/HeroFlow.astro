@@ -1,0 +1,102 @@
+---
+/**
+ * The hero's flow chart: what a brand holds in Shards, one card each, in two
+ * staggered columns with a little room between them. Each card shows one real value and leaves the
+ * rest as skeleton lines, so it reads at a glance. Every card is wired up to the
+ * top of the hero, where the violet glow (index.astro, .hero__sky) pours out of
+ * the top bar: the AI reading it.
+ * Sample brand: the values are examples, the contrast ratio is computed from them.
+ * Geometry in px on a 560 × 460 stage; the wires leave from behind the cards and
+ * run past the top of the hero, which clips them inside the glow.
+ */
+import { orthogonalPath, type Point } from "../shared/orthogonal-path";
+
+const END = -420;
+const LINKS = (
+  [
+    [[120, 120], [120, 70], [260, 70], [260, END]], // colors
+    [[410, 90], [410, 70], [300, 70], [300, END]], // tokens
+    [[540, 232], [580, 232], [580, 55], [320, 55], [320, END]], // contrast
+    [[30, 274], [-20, 274], [-20, 55], [240, 55], [240, END]], // type
+    [[530, 333], [600, 333], [600, 40], [340, 40], [340, END]], // logos
+    [[0, 386], [-40, 386], [-40, 40], [220, 40], [220, END]], // exports
+  ] satisfies Point[][]
+).map((points) => orthogonalPath(points, 12));
+
+const SWATCHES = ["#1F3A5F", "#7FD1B9", "#EAD9A0", "#F4F6F8"];
+---
+
+<div class="flow" aria-hidden="true">
+  <!-- The sample brand's mark, used by the Logos card. -->
+  <svg width="0" height="0" style="position:absolute">
+    <symbol id="flow-mark" viewBox="0 0 24 24">
+      <path d="M2 16 8 5.5l3.6 6.2L15 7l7 9z" fill="currentColor" />
+      <rect x="2" y="18.5" width="20" height="2.5" rx="1.25" fill="currentColor" opacity=".55" />
+    </symbol>
+  </svg>
+  <div class="flow__stage">
+    <svg class="flow__links" viewBox="0 0 560 460">
+      {
+        LINKS.map((d, i) => (
+          <g>
+            <path class="flow__wire" d={d} />
+            <path class="flow__pulse" d={d} pathLength="100" style={`animation-delay: ${i * -1.4}s`} />
+          </g>
+        ))
+      }
+    </svg>
+
+    <div class="flow__card flow__card--colors">
+      <p class="flow__label">Colors</p>
+      <span class="flow__swatches">
+        {SWATCHES.map((hex) => <i style={`background:${hex}`} />)}
+      </span>
+      <span class="flow__sk" style="width:60%"></span>
+    </div>
+
+    <div class="flow__card flow__card--tokens">
+      <p class="flow__label">Tokens</p>
+      <span class="flow__token"><i style="background:#7FD1B9"></i><span>color.accent</span><b>#7FD1B9</b></span>
+      <span class="flow__token"><i class="flow__sk-dot"></i><span class="flow__sk" style="width:70%"></span></span>
+      <span class="flow__token"><i class="flow__sk-dot"></i><span class="flow__sk" style="width:50%"></span></span>
+    </div>
+
+    <div class="flow__card flow__card--contrast">
+      <span class="flow__contrast-sample">Aa</span>
+      <span class="flow__contrast-ratio">10.6:1</span>
+      <span class="flow__contrast-pass">
+        <svg viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7" /></svg>
+        AAA
+      </span>
+    </div>
+
+    <div class="flow__card flow__card--type">
+      <p class="flow__label">Heading</p>
+      <div class="flow__type">
+        <span class="flow__specimen">Aa</span>
+        <span class="flow__type-meta">
+          <span>Geist · 600</span>
+          <span class="flow__sk" style="width:80%"></span>
+          <span class="flow__sk" style="width:55%"></span>
+        </span>
+      </div>
+    </div>
+
+    <div class="flow__card flow__card--logos">
+      <p class="flow__label">Logos</p>
+      <span class="flow__logos">
+        <span class="flow__logo flow__logo--full" style="background:#F4F6F8; color:#1F3A5F">
+          <svg viewBox="0 0 24 24"><use href="#flow-mark" /></svg>
+          <span>Fjord</span>
+        </span>
+        <span class="flow__logo" style="background:#1F3A5F; color:#F4F6F8"><svg viewBox="0 0 24 24"><use href="#flow-mark" /></svg></span>
+      </span>
+    </div>
+
+    <div class="flow__card flow__card--exports">
+      <p class="flow__label">Generated</p>
+      <pre class="flow__code"><span class="flow__code-key">--color-accent</span>: <span class="flow__code-val">#7FD1B9</span>;</pre>
+      <span class="flow__exports"><span>CSS</span><span>JSON</span><span>Slides</span></span>
+    </div>
+  </div>
+</div>

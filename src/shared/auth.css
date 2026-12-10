@@ -1,0 +1,480 @@
+@layer reset, base, components, utilities;
+
+@layer components {
+  /* Sign in / sign up: form column on the frame, showcase as an inset panel
+     (the same inset as the workspace's main panel). */
+  .auth {
+    min-height: 100dvh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    background: var(--ui-color-bg-canvas);
+  }
+  .auth__side {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: var(--ui-space-6);
+    padding: var(--ui-space-6) var(--ui-space-8);
+  }
+  .auth__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ui-space-2);
+    margin: 0;
+    font: var(--ui-typography-ui-strong);
+  }
+  .auth__column {
+    align-self: center;
+    justify-self: center;
+    width: min(100%, 360px);
+    display: grid;
+    gap: var(--ui-space-5);
+  }
+  .auth__header {
+    display: grid;
+    gap: var(--ui-space-2);
+  }
+  .auth__title {
+    margin: 0;
+    font: var(--ui-typography-heading-lg);
+    letter-spacing: var(--ui-font-tracking-tight);
+  }
+  .auth__lead {
+    margin: 0;
+    font: var(--ui-typography-ui);
+    color: var(--ui-color-text-secondary);
+  }
+  .auth__social {
+    display: grid;
+    gap: var(--ui-space-2);
+  }
+  .auth__provider {
+    width: 100%;
+    gap: var(--ui-space-2);
+  }
+  .auth__provider-wrap {
+    display: grid;
+  }
+  .auth__divider {
+    display: flex;
+    align-items: center;
+    gap: var(--ui-space-3);
+    color: var(--ui-color-text-secondary);
+    font: var(--ui-typography-caption);
+  }
+  .auth__divider::before,
+  .auth__divider::after {
+    content: "";
+    flex: 1;
+    height: var(--ui-border-width-hairline);
+    background: var(--ui-color-border-hairline);
+  }
+  .auth__form {
+    display: grid;
+    gap: var(--ui-space-4);
+  }
+  .auth__form .ui-button--primary {
+    margin-top: var(--ui-space-1);
+  }
+  .auth__forgot {
+    justify-self: end;
+    margin-top: calc(var(--ui-space-2) * -1);
+    font: var(--ui-typography-caption);
+    color: var(--ui-color-text-secondary);
+  }
+  .auth__forgot:hover {
+    color: var(--ui-color-text-accent);
+  }
+  .auth__password {
+    display: grid;
+    gap: var(--ui-space-1);
+  }
+  .auth__reveal {
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin-right: -4px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--ui-radius-chip);
+    background: none;
+    color: var(--ui-color-text-secondary);
+    cursor: pointer;
+  }
+  .auth__reveal:hover {
+    color: var(--ui-color-text-primary);
+  }
+  .auth__reveal:focus-visible {
+    outline: 2px solid var(--ui-color-border-focus);
+  }
+  /* Requirement turns green while typing, as in Lovable's "meets all requirements". */
+  .auth__rule {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ui-space-1);
+    margin: 0;
+    font: var(--ui-typography-caption);
+    color: var(--ui-color-text-secondary);
+    transition: color var(--ui-motion-duration-hover) var(--ui-easing-out);
+  }
+  .auth__rule .ui-icon {
+    opacity: 0.4;
+    transition: opacity var(--ui-motion-duration-hover) var(--ui-easing-out);
+  }
+  .auth__rule[data-ok] {
+    color: var(--ui-color-status-success-text);
+  }
+  .auth__rule[data-ok] .ui-icon {
+    opacity: 1;
+  }
+  .auth__switch {
+    margin: 0;
+    font: var(--ui-typography-ui);
+    color: var(--ui-color-text-secondary);
+  }
+  .auth__switch a {
+    color: var(--ui-color-text-accent);
+    font-weight: var(--ui-font-weight-medium);
+    text-decoration: none;
+  }
+  .auth__switch a:hover {
+    text-decoration: underline;
+  }
+  /* Consent for an agent's OAuth connection. */
+  .auth__consent {
+    display: grid;
+    gap: var(--ui-space-4);
+  }
+  .auth__grants {
+    display: grid;
+    gap: var(--ui-space-2);
+    padding: var(--ui-space-4);
+    border: 1px solid var(--ui-color-border-subtle);
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-color-bg-subtle);
+  }
+  .auth__grants-title {
+    margin: 0;
+    font: var(--ui-typography-label);
+    color: var(--ui-color-text-primary);
+  }
+  .auth__grants ul {
+    display: grid;
+    gap: var(--ui-space-2);
+    margin: 0;
+    padding-left: var(--ui-space-4);
+    font: var(--ui-typography-ui);
+    color: var(--ui-color-text-primary);
+  }
+  .auth__grants-note,
+  .auth__hint {
+    margin: 0;
+    font: var(--ui-typography-caption);
+    color: var(--ui-color-text-secondary);
+  }
+  .auth__consent-actions {
+    display: grid;
+    gap: var(--ui-space-3);
+  }
+  .auth__consent-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--ui-space-2);
+  }
+  .auth__switch-account {
+    justify-self: center;
+  }
+  .auth__legal {
+    justify-self: center;
+    max-width: 360px;
+    margin: 0;
+    text-align: center;
+    font: var(--ui-typography-caption);
+    color: var(--ui-color-text-secondary);
+  }
+  .auth__legal p {
+    margin: 0;
+  }
+  .auth__legal-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .auth__legal a,
+  .auth__agreement a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .auth__legal a:hover,
+  .auth__agreement a:hover {
+    color: var(--ui-color-text-primary);
+  }
+  .auth__agreement {
+    margin: 0;
+    font: var(--ui-typography-caption);
+    color: var(--ui-color-text-secondary);
+  }
+
+  /* Showcase: what the product does, without data. */
+  .auth__showcase {
+    position: relative;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: var(--ui-space-6);
+    margin: var(--ui-space-2);
+    padding: var(--ui-space-8);
+    overflow: hidden;
+    border: var(--ui-border-width-hairline) solid var(--ui-color-border-hairline);
+    border-radius: var(--ui-radius-panel);
+    background: var(--ui-color-bg-sidebar);
+    isolation: isolate;
+  }
+  /* The dot grid fades out toward the corners: the cards sit in a pool of it. */
+  .auth__showcase::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(circle at 1px 1px, var(--ui-color-border-control) 1px, transparent 0) 0 0 / 16px 16px;
+    mask-image: radial-gradient(60% 55% at 50% 42%, #000 30%, transparent 100%);
+  }
+  .auth__stage {
+    position: relative;
+    align-self: center;
+    justify-self: center;
+    width: min(100% - 96px, 440px);
+    aspect-ratio: 5 / 4;
+    /* Room for the agent and the wires above. */
+    margin-top: 150px;
+  }
+  .auth__card {
+    position: absolute;
+    border: var(--ui-border-width-hairline) solid var(--ui-color-border-hairline);
+    border-radius: var(--ui-radius-panel);
+    background: var(--ui-color-bg-raised);
+    box-shadow: var(--ui-shadow-popover);
+    animation: auth-rise 360ms var(--ui-easing-out) both;
+  }
+  .auth__card--palette {
+    inset: 0 18% auto 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    height: 44%;
+    padding: var(--ui-space-3);
+    gap: 0;
+  }
+  /* Illustration colors, the kind a brand brings: user content, not app chrome. */
+  .auth__swatch {
+    display: block;
+  }
+  .auth__swatch--1 { background: oklch(32% 0.07 245); }
+  .auth__swatch--2 { background: oklch(55% 0.11 200); }
+  .auth__swatch--3 { background: oklch(72% 0.12 175); }
+  .auth__swatch--4 { background: oklch(88% 0.08 95); }
+  .auth__swatch--5 { background: oklch(96% 0.01 250); }
+  .auth__card--type {
+    inset: 34% 0 auto 26%;
+    display: flex;
+    align-items: center;
+    gap: var(--ui-space-4);
+    height: 36%;
+    padding: var(--ui-space-4) var(--ui-space-5);
+    animation-delay: 80ms;
+  }
+  .auth__specimen {
+    font: var(--ui-font-weight-semibold) 64px / 1 var(--ui-font-family-sans);
+    letter-spacing: -0.03em;
+    color: var(--ui-color-text-primary);
+  }
+  .auth__lines {
+    flex: 1;
+    display: grid;
+    gap: var(--ui-space-2);
+  }
+  .auth__lines span {
+    height: 8px;
+    border-radius: var(--ui-radius-full);
+    background: var(--ui-color-bg-hover);
+  }
+  .auth__lines span:nth-child(1) { width: 90%; }
+  .auth__lines span:nth-child(2) { width: 70%; }
+  .auth__lines span:nth-child(3) { width: 45%; }
+  .auth__card--outputs {
+    inset: auto 30% 0 8%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ui-space-2);
+    padding: var(--ui-space-3);
+    animation-delay: 160ms;
+  }
+  .auth__output {
+    padding: 2px var(--ui-space-2);
+    border-radius: var(--ui-radius-chip);
+    background: var(--ui-color-bg-hover);
+    font: var(--ui-font-size-xs) / 1.6 var(--ui-font-family-mono);
+    color: var(--ui-color-text-secondary);
+  }
+  /* Tokens point at other tokens: the path, then its alias. */
+  .auth__card--tokens {
+    inset: -20% -14% auto 58%;
+    display: grid;
+    gap: var(--ui-space-1);
+    padding: var(--ui-space-3);
+    animation-delay: 240ms;
+  }
+  .auth__token {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ui-space-3);
+    font: var(--ui-font-size-xs) / 1.6 var(--ui-font-family-mono);
+    white-space: nowrap;
+  }
+  .auth__token-path {
+    color: var(--ui-color-text-secondary);
+  }
+  .auth__token-alias {
+    padding: 0 var(--ui-space-1);
+    border-radius: var(--ui-radius-chip);
+    background: var(--ui-color-accent-subtle);
+    color: var(--ui-color-text-accent);
+  }
+  /* A contrast check, as on the Contrast page. */
+  .auth__card--contrast {
+    inset: auto -10% 6% 70%;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: var(--ui-space-3);
+    row-gap: var(--ui-space-1);
+    padding: var(--ui-space-3);
+    animation-delay: 320ms;
+  }
+  .auth__contrast-sample {
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--ui-radius-control);
+    background: oklch(32% 0.07 245);
+    color: oklch(96% 0.01 250);
+    font: var(--ui-font-weight-semibold) 20px / 1 var(--ui-font-family-sans);
+  }
+  .auth__contrast-label {
+    font: var(--ui-typography-caption);
+    color: var(--ui-color-text-secondary);
+    white-space: nowrap;
+  }
+  .auth__contrast-pass {
+    justify-self: start;
+    padding: 0 var(--ui-space-2);
+    border-radius: var(--ui-radius-chip);
+    background: var(--ui-color-status-success-bg);
+    color: var(--ui-color-status-success-text);
+    font: var(--ui-typography-label);
+  }
+  .auth__pitch {
+    max-width: 440px;
+    display: grid;
+    gap: var(--ui-space-2);
+  }
+  .auth__pitch-eyebrow {
+    margin: 0;
+    font: var(--ui-typography-label);
+    color: var(--ui-color-text-accent);
+  }
+  .auth__pitch-title {
+    margin: 0;
+    font: var(--ui-typography-heading-md);
+  }
+  .auth__pitch-body {
+    margin: 0;
+    font: var(--ui-typography-ui);
+    color: var(--ui-color-text-secondary);
+  }
+  /* The AI agent at the top, where every card's wire arrives. Lines sit
+     under the cards, so each wire seems to leave from behind its card. */
+  .auth__links {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .auth__wire {
+    fill: none;
+    stroke: var(--ui-color-accent-border);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+  .auth__pulse {
+    fill: none;
+    stroke: var(--ui-color-accent-solid);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 9 91;
+    stroke-dashoffset: 100;
+    vector-effect: non-scaling-stroke;
+    filter: drop-shadow(0 0 3px var(--ui-color-accent-solid));
+    animation: auth-flow 8.5s linear infinite;
+  }
+  .auth__agent {
+    position: absolute;
+    left: 50%;
+    /* Bottom edge on y −150 of 400 units. */
+    bottom: calc(100% + 37.5%);
+    translate: -50% 0;
+    padding: var(--ui-space-1) var(--ui-space-3);
+    border: var(--ui-border-width-hairline) solid var(--ui-color-accent-border);
+    border-radius: var(--ui-radius-full);
+    background: var(--ui-color-bg-raised);
+    color: var(--ui-color-text-accent);
+    font: var(--ui-typography-label);
+    white-space: nowrap;
+  }
+  @keyframes auth-flow {
+    from {
+      stroke-dashoffset: 100;
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    85% {
+      opacity: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+  }
+  @keyframes auth-rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .auth__card {
+      animation: none;
+    }
+    .auth__pulse {
+      display: none;
+    }
+  }
+  @media (width < 960px) {
+    .auth {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .auth__showcase {
+      display: none;
+    }
+    .auth__side {
+      padding: var(--ui-space-4);
+    }
+  }
+}
