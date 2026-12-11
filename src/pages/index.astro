@@ -13,7 +13,8 @@ import geminiLogo from "../icons/gemini-color.svg?raw";
 import windsurfLogo from "../icons/windsurf.svg?raw";
 
 const APP = "https://app.shards.design";
-const PARTNER_MAIL = "mailto:info@shards.design?subject=Shards%20partner%20program";
+const INFO_EMAIL = "info@mail.shards.design";
+const PARTNER_MAIL = `mailto:${INFO_EMAIL}?subject=Shards%20partner%20program`;
 
 // The output samples, in the shape Shards exports them, highlighted at build time.
 const CODE: { name: string; lang: Lang; code: string }[] = [
@@ -565,7 +566,7 @@ const FAQ_SCHEMA = JSON.stringify({
             <h3 class="plan__name">Business</h3>
             <p class="plan__price"><b>Custom</b><span>flat price</span></p>
             <p class="plan__lead">For companies that open the brand to everyone.</p>
-            <a class="ui-button ui-button--secondary ui-button--comfortable" href="mailto:info@shards.design?subject=Shards%20Business">Contact us</a>
+            <a class="ui-button ui-button--secondary ui-button--comfortable" href={`mailto:${INFO_EMAIL}?subject=Shards%20Business`}>Contact us</a>
             <ul class="plan__list">
               <li>Unlimited viewers</li>
               <li>Everything in Pro</li>
@@ -616,7 +617,7 @@ const FAQ_SCHEMA = JSON.stringify({
           <p class="kicker" data-stagger>FAQ</p>
           <h2 id="faq-title" class="section__title" data-split>Questions, answered.</h2>
           <p class="section__lead" data-stagger>
-            Anything else? Write to <a href="mailto:info@shards.design">info@shards.design</a>.
+            Anything else? Write to <a href={`mailto:${INFO_EMAIL}`}>{INFO_EMAIL}</a>.
           </p>
         </header>
         <div class="faq" data-reveal>
@@ -675,7 +676,7 @@ const FAQ_SCHEMA = JSON.stringify({
             <h3>Agencies</h3>
             <a href="#agencies">Why Shards</a>
             <a href={PARTNER_MAIL}>Partner program</a>
-            <a href="mailto:info@shards.design">Contact</a>
+            <a href={`mailto:${INFO_EMAIL}`}>Contact</a>
           </nav>
           <nav aria-label="Legal">
             <h3>Legal</h3>
@@ -686,7 +687,7 @@ const FAQ_SCHEMA = JSON.stringify({
         </div>
         <div class="container site-footer__bottom">
           <p>© {new Date().getFullYear()} Velvet Lab SComm · Brussels</p>
-          <a href="mailto:info@shards.design">info@shards.design</a>
+          <a href={`mailto:${INFO_EMAIL}`}>{INFO_EMAIL}</a>
         </div>
         <p class="site-footer__word" aria-hidden="true">shards</p>
       </footer>
