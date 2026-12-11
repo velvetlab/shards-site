@@ -222,9 +222,9 @@ const FAQ_SCHEMA = JSON.stringify({
           <h2 id="why-title" class="section__title" data-split>The brand is fine. Keeping it straight isn't.</h2>
           <p class="section__lead" data-stagger>Brands rarely break all at once. They drift, one copied value and one lost file at a time.</p>
         </header>
-        <ul class="why__grid" data-reveal>
+        <ul class="strip" data-reveal>
           <li data-stagger>
-            <div class="why__art" aria-hidden="true">
+            <div class="strip__art" aria-hidden="true">
               <span class="why-copy">
                 <span><i style="background:#1F3A5F"></i>#1F3A5F<em>Manual</em></span>
                 <span class="off"><i style="background:#1E3A5E"></i>#1E3A5E<em>Website</em></span>
@@ -235,7 +235,7 @@ const FAQ_SCHEMA = JSON.stringify({
             <p>Hex codes and font sizes get retyped from a PDF. Each copy is a little off.</p>
           </li>
           <li data-stagger>
-            <div class="why__art" aria-hidden="true">
+            <div class="strip__art" aria-hidden="true">
               <span class="why-spread">
                 <span>Figma</span>
                 <span>Notion</span>
@@ -247,7 +247,7 @@ const FAQ_SCHEMA = JSON.stringify({
             <p>Some of it lives in Figma, some in a doc, the rest in someone's inbox.</p>
           </li>
           <li data-stagger>
-            <div class="why__art" aria-hidden="true">
+            <div class="strip__art" aria-hidden="true">
               <span class="why-drive">
                 <span class="why-drive__path">Drive › Marketing › Old</span>
                 <span><b></b>logo_final.png</span>
@@ -259,7 +259,7 @@ const FAQ_SCHEMA = JSON.stringify({
             <p>Someone needs the white version. Twenty minutes later, they use a screenshot.</p>
           </li>
           <li data-stagger>
-            <div class="why__art" aria-hidden="true">
+            <div class="strip__art" aria-hidden="true">
               <span class="why-pdf">
                 <span class="why-pdf__page"><b>PDF</b><i></i><i></i><i></i></span>
                 <span class="why-pdf__meta">Brand_Guidelines_v7.pdf<em>Page 1 of 84</em></span>
@@ -448,49 +448,41 @@ const FAQ_SCHEMA = JSON.stringify({
             When you create a design system, upload the PDF. Shards reads it while you watch, and you choose what to keep.
           </p>
         </header>
-        <ol class="steps" data-reveal>
+        <ol class="strip steps" data-reveal>
           <li data-stagger>
-            <div class="steps__art" aria-hidden="true">
+            <div class="strip__art" aria-hidden="true">
               <span class="mini-drop"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 16V5m0 0-4 4m4-4 4 4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>brand-manual.pdf</span>
             </div>
-            <span class="steps__n">01</span>
-            <h3>Upload</h3>
+            <h3><span class="steps__n">01</span>Upload</h3>
             <p>Drop in the PDF your designers or your agency already made.</p>
-            <p class="steps__explain">No template to fill in.</p>
           </li>
           <li data-stagger>
-            <div class="steps__art" aria-hidden="true">
+            <div class="strip__art" aria-hidden="true">
               <span class="mini-found">
                 <span><i style="background:#1F3A5F"></i>Deep<em>p. 12</em></span>
                 <span><i style="background:#7FD1B9"></i>Mint<em>p. 12</em></span>
                 <span><i class="mini-found__type">Aa</i>Montserrat<em>p. 18</em></span>
               </span>
             </div>
-            <span class="steps__n">02</span>
-            <h3>Read live</h3>
+            <h3><span class="steps__n">02</span>Read live</h3>
             <p>Colors, fonts, text styles and rules show up as Shards finds them.</p>
-            <p class="steps__explain">Each with the page it came from.</p>
           </li>
           <li data-stagger>
-            <div class="steps__art" aria-hidden="true">
+            <div class="strip__art" aria-hidden="true">
               <span class="mini-review">
                 <span><i style="background:#1F3A5F"></i>#1F3A5F<b class="ok">Keep</b></span>
                 <span><i class="mini-review__cmyk"></i>CMYK only<b class="wait">Needs HEX</b></span>
               </span>
             </div>
-            <span class="steps__n">03</span>
-            <h3>Review</h3>
+            <h3><span class="steps__n">03</span>Review</h3>
             <p>Keep or drop each item. A color with only CMYK waits until you add its HEX.</p>
-            <p class="steps__explain">Nothing is guessed.</p>
           </li>
           <li data-stagger>
-            <div class="steps__art" aria-hidden="true">
+            <div class="strip__art" aria-hidden="true">
               <span class="mini-draft"><b>Draft</b>Light · Dark<em>Ready to publish</em></span>
             </div>
-            <span class="steps__n">04</span>
-            <h3>Draft</h3>
+            <h3><span class="steps__n">04</span>Draft</h3>
             <p>You get a first design system, light and dark, ready to edit.</p>
-            <p class="steps__explain">Then it works like any other.</p>
           </li>
         </ol>
       </div>

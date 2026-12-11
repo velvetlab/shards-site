@@ -27,6 +27,13 @@ const { title, description } = Astro.props;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    {
+      /* Plausible: cookieless analytics, only in the published build. The outbound-links
+         variant also counts clicks to the app (sign up, sign in) as "Outbound Link: Click". */
+      import.meta.env.PROD && (
+        <script is:inline defer data-domain="shards.design" src="https://plausible.io/js/script.outbound-links.js" />
+      )
+    }
     <!-- Dark by default, like the hero was drawn; a choice made with the switch is kept. -->
     <script is:inline>
       document.documentElement.classList.add("js");
