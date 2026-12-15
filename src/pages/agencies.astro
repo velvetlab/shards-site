@@ -8,7 +8,7 @@ import Layout from "../layouts/Layout.astro";
 import SiteNav from "../components/SiteNav.astro";
 import PageHero from "../components/PageHero.astro";
 import PageFinale from "../components/PageFinale.astro";
-import { APP, PARTNER_MAIL, PRICE } from "../lib/site";
+import { APP, PARTNER_MAIL, PRICE, TRIAL_DAYS } from "../lib/site";
 
 const STEPS = [
   {
@@ -57,7 +57,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Can we try it before joining?",
-    a: "Yes. Start a 7-day free trial on your own brand or a client's. No credit card needed.",
+    a: `Yes. Start a ${TRIAL_DAYS}-day free trial on your own brand or a client's. No credit card needed.`,
   },
 ];
 const FAQ_SCHEMA = JSON.stringify({
@@ -91,7 +91,7 @@ const FAQ_SCHEMA = JSON.stringify({
       <ul class="finale__facts hero__facts">
         <li>No seats for your team</li>
         <li>20% for 12 months</li>
-        <li>7-day free trial</li>
+        <li>{TRIAL_DAYS}-day free trial</li>
       </ul>
     </PageHero>
 

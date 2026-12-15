@@ -9,7 +9,7 @@ import SiteNav from "../components/SiteNav.astro";
 import PageHero from "../components/PageHero.astro";
 import PageFinale from "../components/PageFinale.astro";
 import { highlight, type Lang } from "../lib/highlight";
-import { APP } from "../lib/site";
+import { APP, TRIAL_DAYS } from "../lib/site";
 import claudeLogo from "../icons/claude-color.svg?raw";
 import claudeCodeLogo from "../icons/claudecode-color.svg?raw";
 import openaiLogo from "../icons/openai.svg?raw";
@@ -235,7 +235,7 @@ const PROMPTS = [
       </div>
     </section>
 
-    <PageFinale title="Give your agents the brand book." lead="Seven days free, no credit card. Agents are free on every plan.">
+    <PageFinale title="Give your agents the brand book." lead={`${TRIAL_DAYS} days free, no credit card. Agents are free on every plan.`}>
       <a class="ui-button ui-button--primary ui-button--comfortable" href={`${APP}/sign-up`}>Start free trial</a>
       <a class="ui-button ui-button--secondary ui-button--comfortable" href="/#pricing">See pricing</a>
     </PageFinale>

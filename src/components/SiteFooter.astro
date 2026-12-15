@@ -1,7 +1,7 @@
 ---
 /** The footer, the same on every page. It sits inside each page's closing section (.finale), under its call to action. */
 import Mark from "./Mark.astro";
-import { APP, INFO_EMAIL } from "../lib/site";
+import { COMPANY, INFO_EMAIL, LEGAL } from "../lib/site";
 ---
 
 <footer class="site-footer">
@@ -32,13 +32,16 @@ import { APP, INFO_EMAIL } from "../lib/site";
     </nav>
     <nav aria-label="Legal">
       <h3>Legal</h3>
-      <a href={`${APP}/legal/terms`}>Terms</a>
-      <a href={`${APP}/legal/privacy`}>Privacy</a>
-      <a href={`${APP}/legal/cookies`}>Cookies</a>
+      <a href={LEGAL.terms}>Terms of Service</a>
+      <a href={LEGAL.terms}>Cancellation and refunds</a>
+      <a href={LEGAL.privacy}>Privacy</a>
+      <a href={LEGAL.cookies}>Cookies</a>
     </nav>
   </div>
   <div class="container site-footer__bottom">
-    <p>© {new Date().getFullYear()} Velvet Lab SComm · Brussels, Belgium</p>
+    <p>
+      © {new Date().getFullYear()} {COMPANY.name} · {COMPANY.street}, {COMPANY.postalCode} {COMPANY.city}, {COMPANY.country} · VAT {COMPANY.vat}
+    </p>
     <a href={`mailto:${INFO_EMAIL}`}>{INFO_EMAIL}</a>
   </div>
   <p class="site-footer__word" aria-hidden="true">shards</p>

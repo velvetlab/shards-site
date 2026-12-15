@@ -5,7 +5,7 @@ import SiteNav from "../../components/SiteNav.astro";
 import PageHero from "../../components/PageHero.astro";
 import PageFinale from "../../components/PageFinale.astro";
 import { CHECKED, COMPETITORS, type Competitor } from "../../data/competitors";
-import { APP, INFO_EMAIL } from "../../lib/site";
+import { APP, INFO_EMAIL, TRIAL_DAYS } from "../../lib/site";
 
 export function getStaticPaths() {
   return COMPETITORS.map((c) => ({ params: { slug: c.slug }, props: { c } }));
@@ -119,7 +119,7 @@ const FIX_MAIL = `mailto:${INFO_EMAIL}?subject=${encodeURIComponent(`Shards vs $
       </div>
     </section>
 
-    <PageFinale title="Try it on your own brand." lead="Upload the PDF you already have. Seven days free, no credit card.">
+    <PageFinale title="Try it on your own brand." lead={`Upload the PDF you already have. ${TRIAL_DAYS} days free, no credit card.`}>
       <a class="ui-button ui-button--primary ui-button--comfortable" href={`${APP}/sign-up`}>Start free trial</a>
       <a class="ui-button ui-button--secondary ui-button--comfortable" href="/mcp">Connect an agent</a>
     </PageFinale>
