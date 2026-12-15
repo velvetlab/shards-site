@@ -13,7 +13,7 @@ import cursorLogo from "../icons/cursor.svg?raw";
 import copilotLogo from "../icons/githubcopilot.svg?raw";
 import geminiLogo from "../icons/gemini-color.svg?raw";
 import windsurfLogo from "../icons/windsurf.svg?raw";
-import { APP, INFO_EMAIL, PRICE, YEARLY_SAVING } from "../lib/site";
+import { APP, COMPANY, INFO_EMAIL, LEGAL, PRICE, TRIAL_DAYS, YEARLY_SAVING } from "../lib/site";
 
 // The output samples, in the shape Shards exports them, highlighted at build time.
 const CODE: { name: string; lang: Lang; code: string }[] = [
@@ -141,7 +141,11 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "How much does it cost?",
-    a: `You pay for the people who edit. Pro is €${PRICE.yearly} per editor per month, billed yearly, with up to 25 viewers and AI agents free. There is a 7-day free trial with no credit card.`,
+    a: `You pay for the people who edit. Pro is €${PRICE.yearly} per editor per month, billed yearly, with up to 25 viewers and AI agents free. There is a ${TRIAL_DAYS}-day free trial with no credit card.`,
+  },
+  {
+    q: "What happens when the trial ends, and can I cancel?",
+    a: `The trial lasts ${TRIAL_DAYS} days and needs no card. If you don't subscribe, the organization is paused: nothing is deleted, and an owner can subscribe at any time to open it again. Subscriptions renew monthly or yearly until you cancel, which you can do at any time from Billing; the plan stays on until the end of the paid period. Fees already paid are not refunded, except where the law requires it. The Terms of Service have the details.`,
   },
   {
     q: "Where is my data stored?",
@@ -170,7 +174,8 @@ const SITE_SCHEMA = JSON.stringify({
       url: "https://shards.design/",
       logo: "https://shards.design/logo.png",
       email: INFO_EMAIL,
-      address: { "@type": "PostalAddress", addressLocality: "Brussels", addressCountry: "BE" },
+      vatID: COMPANY.vat,
+      address: { "@type": "PostalAddress", streetAddress: COMPANY.street, postalCode: COMPANY.postalCode, addressLocality: COMPANY.city, addressCountry: "BE" },
     },
     {
       "@type": "SoftwareApplication",
@@ -182,7 +187,7 @@ const SITE_SCHEMA = JSON.stringify({
         "One place for a brand's colors, fonts, logos and usage rules. Designers edit it; developers export DTCG tokens, CSS and brand.md; AI agents read it over MCP.",
       publisher: { "@id": "https://shards.design/#organization" },
       offers: [
-        { "@type": "Offer", name: "Trial", price: "0", priceCurrency: "EUR", description: "7 days, no credit card." },
+        { "@type": "Offer", name: "Trial", price: "0", priceCurrency: "EUR", description: `${TRIAL_DAYS} days, no credit card.` },
         { "@type": "Offer", name: "Pro, billed yearly", price: String(PRICE.yearly), priceCurrency: "EUR", description: "Per editor per month, excluding VAT." },
         { "@type": "Offer", name: "Pro, billed monthly", price: String(PRICE.monthly), priceCurrency: "EUR", description: "Per editor per month, excluding VAT." },
       ],
@@ -215,7 +220,7 @@ const SITE_SCHEMA = JSON.stringify({
             <a class="ui-button ui-button--secondary ui-button--comfortable" href="/mcp">Connect an agent</a>
           </div>
           <ul class="finale__facts hero__facts">
-            <li>7-day free trial</li>
+            <li>{TRIAL_DAYS}-day free trial</li>
             <li>No credit card needed</li>
             <li>Viewers and agents free</li>
           </ul>
@@ -567,7 +572,7 @@ const SITE_SCHEMA = JSON.stringify({
         <header class="section__header section__header--center" data-reveal>
           <p class="kicker" data-stagger>Pricing</p>
           <h2 id="pricing-title" class="section__title" data-split>Pay for editors. Everyone else reads free.</h2>
-          <p class="section__lead" data-stagger>7 days free, no credit card. Viewers and AI agents are always free.</p>
+          <p class="section__lead" data-stagger>{TRIAL_DAYS} days free, no credit card. Viewers and AI agents are always free.</p>
         </header>
         <div class="plans" data-billing="yearly" data-reveal>
           <div class="plans__switch art-seg" role="group" aria-label="Billing period" data-stagger>
@@ -576,7 +581,7 @@ const SITE_SCHEMA = JSON.stringify({
           </div>
           <article class="plan" data-stagger>
             <h3 class="plan__name">Trial</h3>
-            <p class="plan__price"><b>Free</b><span>for 7 days</span></p>
+            <p class="plan__price"><b>Free</b><span>for {TRIAL_DAYS} days</span></p>
             <p class="plan__lead">Try Shards on your own brand or a client's.</p>
             <a class="ui-button ui-button--secondary ui-button--comfortable" href={`${APP}/sign-up`}>Start free trial</a>
             <ul class="plan__list">
@@ -613,7 +618,7 @@ const SITE_SCHEMA = JSON.stringify({
           </article>
         </div>
         <p class="plans__note" data-reveal>
-          Prices exclude VAT. Data hosted in the EU. Agencies: see the <a href="/agencies#partner">partner program</a>.
+          Prices exclude VAT. Cancel anytime: the plan runs to the end of the paid period, and fees already paid are not refunded except where the law requires it (<a href={LEGAL.terms}>Terms</a>). Data hosted in the EU. Agencies: see the <a href="/agencies#partner">partner program</a>.
         </p>
       </div>
     </section>
@@ -690,7 +695,7 @@ const SITE_SCHEMA = JSON.stringify({
           <a class="ui-button ui-button--secondary ui-button--comfortable" href="/agencies">For agencies</a>
         </div>
         <ul class="finale__facts" data-reveal>
-          <li data-stagger>7-day free trial</li>
+          <li data-stagger>{TRIAL_DAYS}-day free trial</li>
           <li data-stagger>No credit card needed</li>
           <li data-stagger>Viewers and agents free</li>
         </ul>

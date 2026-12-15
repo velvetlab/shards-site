@@ -5,13 +5,15 @@
  * implying the other product lacks something. Re-check before a change in price or plans.
  */
 
+import { TRIAL_DAYS } from "../lib/site";
+
 export const CHECKED = "December 2026";
 
 /** Shards' side of every table, so all comparisons stay in step with the pricing section. */
 export const SHARDS = {
   builtFor: "Brand guidelines: colors, fonts, logos and the rules for using them, for people and AI tools",
   pricing: "€29 per editor / month billed yearly, €35 monthly. Viewers (up to 25) and AI agents free",
-  free: "7-day trial, no credit card",
+  free: `${TRIAL_DAYS}-day trial, no credit card`,
   agents: "One MCP endpoint with OAuth, on every plan; unlimited during the beta (fair use)",
   start: "Upload your PDF brand manual; you choose what to keep",
   agencies: "Agency staff work in client spaces for free; partners earn 20% of client payments for 12 months",

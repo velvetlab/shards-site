@@ -5,7 +5,7 @@ import SiteNav from "../components/SiteNav.astro";
 import PageHero from "../components/PageHero.astro";
 import PageFinale from "../components/PageFinale.astro";
 import { CHECKED, COMPETITORS } from "../data/competitors";
-import { APP } from "../lib/site";
+import { APP, TRIAL_DAYS } from "../lib/site";
 ---
 
 <Layout
@@ -46,7 +46,7 @@ import { APP } from "../lib/site";
       </div>
     </section>
 
-    <PageFinale title="Try it on your own brand." lead="Upload the PDF you already have. Seven days free, no credit card.">
+    <PageFinale title="Try it on your own brand." lead={`Upload the PDF you already have. ${TRIAL_DAYS} days free, no credit card.`}>
       <a class="ui-button ui-button--primary ui-button--comfortable" href={`${APP}/sign-up`}>Start free trial</a>
       <a class="ui-button ui-button--secondary ui-button--comfortable" href="/agencies">For agencies</a>
     </PageFinale>

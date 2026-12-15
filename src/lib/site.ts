@@ -20,6 +20,20 @@ export const AUTHOR: { name: string; role: string; photo?: string } = {
   role: "Founder, Shards",
 };
 
+/** The free trial, in days: the app's TRIAL_DAYS (lib/billing/plans.ts in the app repo). */
+export const TRIAL_DAYS = 14;
+
+/** Who sells Shards, as the app's legal pages name it (lib/legal/entity.ts in the app repo). */
+export const COMPANY = {
+  name: "Velvet Lab SComm",
+  street: "Rue de Laeken 119A",
+  postalCode: "1000",
+  city: "Brussels",
+  country: "Belgium",
+  vat: "BE0761885015",
+};
+export const LEGAL = { terms: `${APP}/legal/terms`, privacy: `${APP}/legal/privacy`, cookies: `${APP}/legal/cookies` };
+
 /** The Pro plan, per editor per month, excluding VAT. */
 export const PRICE = { yearly: 29, monthly: 35 };
 /** What paying yearly saves on Pro, in whole percent (shown on the billing switch). */

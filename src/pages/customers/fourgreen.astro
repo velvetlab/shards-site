@@ -8,7 +8,7 @@ import Layout from "../../layouts/Layout.astro";
 import SiteNav from "../../components/SiteNav.astro";
 import PageHero from "../../components/PageHero.astro";
 import PageFinale from "../../components/PageFinale.astro";
-import { APP, AUTHOR } from "../../lib/site";
+import { APP, AUTHOR, TRIAL_DAYS } from "../../lib/site";
 
 const PUBLISHED = "2026-12-15";
 const PUBLISHED_LABEL = "15 December 2026";
@@ -232,7 +232,7 @@ const ARTICLE_SCHEMA = JSON.stringify({
       </div>
     </article>
 
-    <PageFinale title="Start from the manual you already have." lead="Upload the PDF, keep what Shards finds, and connect your AI tools. Seven days free, no credit card.">
+    <PageFinale title="Start from the manual you already have." lead={`Upload the PDF, keep what Shards finds, and connect your AI tools. ${TRIAL_DAYS} days free, no credit card.`}>
       <a class="ui-button ui-button--primary ui-button--comfortable" href={`${APP}/sign-up`}>Start free trial</a>
       <a class="ui-button ui-button--secondary ui-button--comfortable" href="/mcp">Connect an agent</a>
     </PageFinale>
