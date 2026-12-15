@@ -1,0 +1,132 @@
+---
+/** Shards vs <competitor>: one page per entry in src/data/competitors.ts. */
+import Layout from "../../layouts/Layout.astro";
+import SiteNav from "../../components/SiteNav.astro";
+import PageHero from "../../components/PageHero.astro";
+import PageFinale from "../../components/PageFinale.astro";
+import { CHECKED, COMPETITORS, type Competitor } from "../../data/competitors";
+import { APP, INFO_EMAIL } from "../../lib/site";
+
+export function getStaticPaths() {
+  return COMPETITORS.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+interface Props {
+  c: Competitor;
+}
+const { c } = Astro.props;
+const others = COMPETITORS.filter((o) => o.slug !== c.slug);
+const FIX_MAIL = `mailto:${INFO_EMAIL}?subject=${encodeURIComponent(`Shards vs ${c.name}: a correction`)}`;
+---
+
+<Layout
+  title={`Shards vs ${c.name}: brand guidelines for people and AI agents`}
+  description={`How Shards and ${c.name} compare on what they're built for, pricing and AI agents, and when ${c.name} is the better choice. Checked ${CHECKED}.`}
+  image={`/og/vs-${c.slug}.png`}
+  imageAlt={`Shards vs ${c.name}`}
+>
+  <SiteNav />
+
+  <main id="main">
+    <PageHero kicker="Compare" title="Shards vs" accent={c.name} lead={`${c.summary} Here is how the two compare, and when ${c.name} is the better pick.`}>
+      <div class="hero__actions">
+        <a class="ui-button ui-button--primary ui-button--comfortable" href={`${APP}/sign-up`}>Start free trial</a>
+        <a class="ui-button ui-button--secondary ui-button--comfortable" href="/compare">All comparisons</a>
+      </div>
+    </PageHero>
+
+    <!-- The facts side by side: only rows where both sides are known. -->
+    <section class="section section--tight" aria-labelledby="facts-title">
+      <div class="container">
+        <header class="section__header" data-reveal>
+          <p class="kicker" data-stagger>At a glance</p>
+          <h2 id="facts-title" class="section__title" data-split>{`Shards and ${c.name}, side by side.`}</h2>
+        </header>
+        <div class="vs-table" role="table" aria-label={`Shards compared with ${c.name}`} data-reveal>
+          <div class="vs-table__row vs-table__row--head" role="row">
+            <span role="columnheader"><span class="ui-visually-hidden">Topic</span></span>
+            <span role="columnheader" class="vs-table__shards">Shards</span>
+            <span role="columnheader">{c.name}</span>
+          </div>
+          {
+            c.rows.map((r) => (
+              <div class="vs-table__row" role="row" data-stagger>
+                <span role="rowheader" class="vs-table__label">{r.label}</span>
+                <span role="cell" class="vs-table__shards" data-col="Shards">{r.shards}</span>
+                <span role="cell" data-col={c.name}>{r.them}</span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- When to pick which. -->
+    <section class="section section--tight" aria-labelledby="pick-title">
+      <div class="container">
+        <header class="section__header" data-reveal>
+          <p class="kicker" data-stagger>Which one</p>
+          <h2 id="pick-title" class="section__title" data-split>Pick the one that fits the work.</h2>
+        </header>
+        <div class="compare" data-reveal>
+          <article class="compare__card" data-stagger>
+            <h3 class="compare__head">Choose {c.name} if</h3>
+            <ul class="compare__list compare__list--plain">
+              {c.pickThem.map((p) => <li>{p}</li>)}
+            </ul>
+          </article>
+          <article class="compare__card compare__card--shards" data-stagger>
+            <h3 class="compare__head">Choose Shards if</h3>
+            <ul class="compare__list">
+              {c.pickShards.map((p) => <li>{p}</li>)}
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Where the facts come from. -->
+    <section class="section section--tight" aria-labelledby="sources-title">
+      <div class="container vs-foot">
+        <div>
+          <h2 id="sources-title" class="vs-foot__title">Sources</h2>
+          <p class="vs-foot__note">
+            Checked in {CHECKED} on public pages. Prices and plans change: if something here is out of date, <a href={FIX_MAIL}>tell us</a> and we'll fix it.
+          </p>
+          <ul class="vs-foot__list">
+            {
+              c.sources.map((s) => (
+                <li>
+                  <a href={s.url} rel="nofollow noopener" target="_blank">
+                    {s.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <nav aria-labelledby="others-title">
+          <h2 id="others-title" class="vs-foot__title">Other comparisons</h2>
+          <ul class="vs-foot__list">
+            {
+              others.map((o) => (
+                <li>
+                  <a href={`/vs/${o.slug}`}>Shards vs {o.name}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <PageFinale title="Try it on your own brand." lead="Upload the PDF you already have. Seven days free, no credit card.">
+      <a class="ui-button ui-button--primary ui-button--comfortable" href={`${APP}/sign-up`}>Start free trial</a>
+      <a class="ui-button ui-button--secondary ui-button--comfortable" href="/mcp">Connect an agent</a>
+    </PageFinale>
+  </main>
+
+  <script>
+    import { mountReveal } from "../../scripts/effects";
+    mountReveal();
+  </script>
+</Layout>

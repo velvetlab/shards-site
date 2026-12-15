@@ -144,6 +144,10 @@ const FAQ: { q: string; a: string }[] = [
     a: `You pay for the people who edit. Pro is €${PRICE.yearly} per editor per month, billed yearly, with up to 25 viewers and AI agents free. There is a 7-day free trial with no credit card.`,
   },
   {
+    q: "Where is my data stored?",
+    a: "In the EU. Shards is made by Velvet Lab SComm in Brussels, Belgium, and your brand's data is hosted in the European Union.",
+  },
+  {
     q: "Can an agency manage several clients?",
     a: "Yes. Each client gets its own space, team and plan, and you switch between them from one account. Your own team works in client spaces for free.",
   },
@@ -208,7 +212,7 @@ const SITE_SCHEMA = JSON.stringify({
           </p>
           <div class="hero__actions">
             <a class="ui-button ui-button--primary ui-button--comfortable" href={`${APP}/sign-up`}>Start free trial</a>
-            <a class="ui-button ui-button--secondary ui-button--comfortable" href="#agents">Connect an agent</a>
+            <a class="ui-button ui-button--secondary ui-button--comfortable" href="/mcp">Connect an agent</a>
           </div>
           <ul class="finale__facts hero__facts">
             <li>7-day free trial</li>
@@ -445,6 +449,7 @@ const SITE_SCHEMA = JSON.stringify({
 <span class="t-line" data-show>  color.text.primary → color.mint  <b class="t-swatch"></b>#7FD1B9</span>
 <span class="t-line t-warn" data-show>  Rule: Mint is for text on Deep only.</span></code></pre>
         </div>
+        <a class="agents__more" href="/mcp">Setup for Claude, ChatGPT, Cursor and more →</a>
       </div>
     </section>
 
@@ -495,6 +500,30 @@ const SITE_SCHEMA = JSON.stringify({
             <p>You get a first design system, light and dark, ready to edit.</p>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <!-- A customer story: the PDF import above, done on a real brand. -->
+    <section id="customers" class="section section--tight" aria-labelledby="customers-title">
+      <div class="container">
+        <div class="story-teaser" data-reveal>
+          <header class="section__header">
+            <p class="kicker" data-stagger>Customer story · Fourgreen</p>
+            <h2 id="customers-title" class="section__title" data-split>From a brand manual to a brand its AI tools can read.</h2>
+            <p class="section__lead" data-stagger>
+              Fourgreen, an Italian climate-tech company, moved its new brand guidelines into Shards: colors, type and every rule of the manual, checked against the PDF.
+            </p>
+            <div class="hero__actions" data-stagger>
+              <a class="ui-button ui-button--secondary ui-button--comfortable" href="/customers/fourgreen">Read the story</a>
+            </div>
+          </header>
+          <dl class="story__stats" data-stagger>
+            <div><dt>tokens</dt><dd>36</dd></div>
+            <div><dt>colors</dt><dd>11</dd></div>
+            <div><dt>text styles</dt><dd>5</dd></div>
+            <div><dt>rules</dt><dd>32</dd></div>
+          </dl>
+        </div>
       </div>
     </section>
 
@@ -584,7 +613,7 @@ const SITE_SCHEMA = JSON.stringify({
           </article>
         </div>
         <p class="plans__note" data-reveal>
-          Prices exclude VAT. Agencies: see the <a href="/agencies#partner">partner program</a>.
+          Prices exclude VAT. Data hosted in the EU. Agencies: see the <a href="/agencies#partner">partner program</a>.
         </p>
       </div>
     </section>

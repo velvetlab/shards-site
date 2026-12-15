@@ -1,0 +1,49 @@
+---
+/**
+ * An inner page's opening: kicker, title, lead and a slot for the actions, under the
+ * hero's violet dome. The title's last words (`accent`) are drawn in violet, as on the home page.
+ */
+import Fx from "./bits/Fx";
+
+interface Props {
+  kicker: string;
+  title: string;
+  accent?: string;
+  lead?: string;
+  /** Narrow pages (an article) use a smaller title. */
+  size?: "default" | "article";
+}
+const { kicker, title, accent = "", lead, size = "default" } = Astro.props;
+const words = [
+  ...title.split(/\s+/).filter(Boolean).map((w) => ({ w, em: false })),
+  ...accent.split(/\s+/).filter(Boolean).map((w) => ({ w, em: true })),
+];
+---
+
+<section class:list={["page-hero grain", size === "article" && "page-hero--article"]} aria-labelledby="page-title">
+  <div class="page-hero__sky" aria-hidden="true">
+    <Fx client:only="react" name="core" spot="page" className="page-hero__fx" />
+  </div>
+  <div class="container page-hero__inner">
+    <p class="eyebrow"><span class="eyebrow__dot"></span>{kicker}</p>
+    <h1 id="page-title" class="hero__title">
+      {
+        words.map(({ w, em }, i) => (
+          <>
+            {em ? (
+              <em class="w" style={`--i:${i}`}>
+                {w}
+              </em>
+            ) : (
+              <span class="w" style={`--i:${i}`}>
+                {w}
+              </span>
+            )}{" "}
+          </>
+        ))
+      }
+    </h1>
+    {lead && <p class="hero__lead">{lead}</p>}
+    <slot />
+  </div>
+</section>

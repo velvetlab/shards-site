@@ -2,12 +2,15 @@
 
 > Shards is one place for a brand: colors, fonts, logos and the rules for using them. Designers edit it in the browser. Developers, marketing, agencies and AI tools all read the same published version, as DTCG tokens (tokens.json), CSS variables, brand.md or over MCP.
 
-Shards is made by Velvet Lab SComm in Brussels, Belgium. Contact: info@mail.shards.design.
+Shards is made by Velvet Lab SComm in Brussels, Belgium. Data is hosted in the EU. Contact: info@mail.shards.design.
 
 ## Product
 
 - [Home](https://shards.design/): what Shards does, outputs, pricing and FAQ.
 - [For agencies](https://shards.design/agencies): client spaces, free seats for the agency team, and the partner program.
+- [Connect AI tools](https://shards.design/mcp): setup for Claude, Claude Code, ChatGPT, Cursor, VS Code with GitHub Copilot, Gemini CLI and Windsurf, and the MCP tools an agent can use.
+- [Customer story: Fourgreen](https://shards.design/customers/fourgreen): an Italian climate-tech company's brand manual moved into Shards (36 tokens, 32 rules).
+- [Compare](https://shards.design/compare): Shards compared with Frontify, zeroheight, Supernova, Corebook and Standards, with sources.
 
 ## Key facts
 
@@ -25,6 +28,7 @@ Shards is made by Velvet Lab SComm in Brussels, Belgium. Contact: info@mail.shar
 - One remote MCP endpoint: https://app.shards.design/mcp, with OAuth sign-in.
 - Works with tools that support remote MCP servers, including Claude, Claude Code, ChatGPT, Cursor, GitHub Copilot, Gemini CLI and Windsurf.
 - Claude Code: `claude mcp add --transport http shards https://app.shards.design/mcp`
+- Read tools: list_design_systems, get_guidelines, get_tokens, get_rules, get_contrast_pairs, check_contrast, list_assets, get_template. Write tools, to drafts only: create_design_system, add_rules, add_logo_file.
 
 ## Pricing
 
