@@ -1,0 +1,261 @@
+---
+/**
+ * /mcp: how to connect each AI tool to the Shards MCP endpoint, and what an agent can do once
+ * connected. The tool names are the server's own. The client steps follow each vendor's
+ * documentation as of December 2026; menus move, so every card links to the vendor's guide.
+ */
+import Layout from "../layouts/Layout.astro";
+import SiteNav from "../components/SiteNav.astro";
+import PageHero from "../components/PageHero.astro";
+import PageFinale from "../components/PageFinale.astro";
+import { highlight, type Lang } from "../lib/highlight";
+import { APP } from "../lib/site";
+import claudeLogo from "../icons/claude-color.svg?raw";
+import claudeCodeLogo from "../icons/claudecode-color.svg?raw";
+import openaiLogo from "../icons/openai.svg?raw";
+import cursorLogo from "../icons/cursor.svg?raw";
+import copilotLogo from "../icons/githubcopilot.svg?raw";
+import geminiLogo from "../icons/gemini-color.svg?raw";
+import windsurfLogo from "../icons/windsurf.svg?raw";
+
+const ENDPOINT = `${APP}/mcp`;
+const json = (o: unknown) => JSON.stringify(o, null, 2);
+
+type Client = {
+  id: string;
+  name: string;
+  logo: string;
+  steps: string[];
+  file?: string;
+  code?: { lang: Lang; text: string };
+  note?: string;
+  docs: string;
+};
+
+const CLIENTS: Client[] = [
+  {
+    id: "claude",
+    name: "Claude",
+    logo: claudeLogo,
+    steps: [
+      "Open Customize › Connectors and choose Add custom connector.",
+      "Name it Shards and paste the endpoint URL.",
+      "Select Connect and sign in to Shards.",
+    ],
+    note: "Works in Claude on the web, desktop and mobile. On Team and Enterprise plans, an Owner adds the connector first in Organization settings › Connectors; on the Free plan you can add one custom connector.",
+    docs: "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp",
+  },
+  {
+    id: "claude-code",
+    name: "Claude Code",
+    logo: claudeCodeLogo,
+    steps: ["Add the server from your terminal.", "Run /mcp in Claude Code and sign in to Shards."],
+    code: { lang: "shell", text: `$ claude mcp add --transport http shards ${ENDPOINT}` },
+    docs: "https://docs.claude.com/en/docs/claude-code/mcp",
+  },
+  {
+    id: "chatgpt",
+    name: "ChatGPT",
+    logo: openaiLogo,
+    steps: [
+      "Turn on developer mode in ChatGPT's settings (Apps › Advanced settings).",
+      "Create an app for a remote MCP server, paste the endpoint URL and choose OAuth.",
+      "Sign in to Shards, then pick Shards from the tools menu in a chat.",
+    ],
+    note: "Developer mode runs on paid ChatGPT plans, on the web. On Business and Enterprise, a workspace admin may need to allow it first.",
+    docs: "https://developers.openai.com/api/docs/guides/developer-mode",
+  },
+  {
+    id: "cursor",
+    name: "Cursor",
+    logo: cursorLogo,
+    steps: ["Add Shards to your MCP settings, for all projects or for one.", "Cursor asks you to sign in to Shards the first time."],
+    file: "~/.cursor/mcp.json  ·  or .cursor/mcp.json in a project",
+    code: { lang: "json", text: json({ mcpServers: { shards: { url: ENDPOINT } } }) },
+    docs: "https://cursor.com/docs/mcp",
+  },
+  {
+    id: "vscode",
+    name: "VS Code with GitHub Copilot",
+    logo: copilotLogo,
+    steps: ["Add Shards to the workspace's MCP file.", "Select Auth above the server in mcp.json and sign in to Shards."],
+    file: ".vscode/mcp.json",
+    code: { lang: "json", text: json({ servers: { shards: { type: "http", url: ENDPOINT } } }) },
+    note: "On Copilot Business and Enterprise, the organization's policy for MCP servers must be on.",
+    docs: "https://code.visualstudio.com/docs/copilot/customization/mcp-servers",
+  },
+  {
+    id: "gemini",
+    name: "Gemini CLI",
+    logo: geminiLogo,
+    steps: ["Add Shards to your Gemini CLI settings.", "Restart Gemini CLI and run /mcp auth shards to sign in."],
+    file: "~/.gemini/settings.json",
+    code: { lang: "json", text: json({ mcpServers: { shards: { httpUrl: ENDPOINT } } }) },
+    docs: "https://www.geminicli.com/docs/tools/mcp-server",
+  },
+  {
+    id: "windsurf",
+    name: "Windsurf",
+    logo: windsurfLogo,
+    steps: ["Open the raw MCP config from Cascade's MCP settings and add Shards.", "Refresh the server list and sign in to Shards."],
+    file: "~/.codeium/windsurf/mcp_config.json",
+    code: { lang: "json", text: json({ mcpServers: { shards: { serverUrl: ENDPOINT } } }) },
+    docs: "https://docs.windsurf.com/plugins/cascade/mcp",
+  },
+];
+
+// The server's own tools, as an agent sees them.
+const READ_TOOLS = [
+  ["list_design_systems", "The design systems your account can read, with their releases."],
+  ["get_guidelines", "The brand guidelines as markdown (brand.md), whole or by section."],
+  ["get_tokens", "Token values for a theme and channel, as a list, a DTCG tree or CSS variables."],
+  ["get_rules", "The do, don't and caution rules, by topic, for a given theme or channel."],
+  ["get_contrast_pairs", "The approved text and background pairs, with their WCAG ratio."],
+  ["check_contrast", "The WCAG contrast of a text color on a background: tokens or any CSS color."],
+  ["list_assets", "Logos and other assets, with the variant to use in each context."],
+  ["get_template", "A template as a standalone HTML page, with the brand's tokens applied."],
+];
+const WRITE_TOOLS = [
+  ["create_design_system", "A new design system, from a DTCG tokens file or a brand read from a manual."],
+  ["add_rules", "New do, don't and caution rules, after the existing ones."],
+  ["add_logo_file", "A logo file: SVG, PNG, JPG, WebP or PDF. It never replaces one."],
+];
+const PROMPTS = [
+  "Which colors can I use for body text on our dark background?",
+  "Write the CSS variables for our light theme.",
+  "White text on our accent color: does it pass AA?",
+  "Draft a LinkedIn post that follows our tone and logo rules.",
+];
+---
+
+<Layout
+  title="Connect Claude, ChatGPT, Cursor and other AI tools to your brand · Shards"
+  description="Add the Shards MCP endpoint to Claude, Claude Code, ChatGPT, Cursor, VS Code, Gemini CLI or Windsurf. Agents sign in with OAuth and read your tokens, logos and rules."
+  image="/og/mcp.png"
+  imageAlt="Connect your AI tools to your brand"
+>
+  <SiteNav />
+
+  <main id="main">
+    <PageHero
+      kicker="AI agents"
+      title="Connect your AI tools to"
+      accent="your brand."
+      lead="Shards runs one MCP endpoint. Add it to your AI tool once, sign in with your Shards account, and the agent reads your tokens, logos and rules."
+    >
+      <div class="endpoint" data-copy>
+        <code class="endpoint__url">{ENDPOINT}</code>
+        <button class="ui-button ui-button--secondary endpoint__copy" type="button" data-copy-button data-copy-text={ENDPOINT}>Copy</button>
+      </div>
+      <ul class="finale__facts hero__facts">
+        <li>OAuth sign-in</li>
+        <li>Agents are free on every plan</li>
+        <li>Data hosted in the EU</li>
+      </ul>
+    </PageHero>
+
+    <!-- One card per tool. -->
+    <section id="setup" class="section section--tight" aria-labelledby="setup-title">
+      <div class="container">
+        <header class="section__header" data-reveal>
+          <p class="kicker" data-stagger>Setup</p>
+          <h2 id="setup-title" class="section__title" data-split>Pick your tool.</h2>
+          <p class="section__lead" data-stagger>
+            Any tool that supports remote MCP servers with OAuth works the same way: give it the endpoint and sign in.
+          </p>
+        </header>
+        <nav class="client-index" aria-label="Tools" data-reveal>
+          {CLIENTS.map((c) => <a href={`#${c.id}`} data-stagger><span class="agents__logo" aria-hidden="true" set:html={c.logo} />{c.name}</a>)}
+        </nav>
+        <div class="clients">
+          {
+            CLIENTS.map((c) => (
+              <article id={c.id} class="client" data-reveal>
+                <header class="client__head">
+                  <span class="agents__logo" aria-hidden="true" set:html={c.logo} />
+                  <h3>{c.name}</h3>
+                  <a class="client__docs" href={c.docs} rel="nofollow noopener" target="_blank" aria-label={`${c.name} documentation`}>
+                    Docs ↗
+                  </a>
+                </header>
+                <ol class="client__steps">
+                  {c.steps.map((s) => <li>{s}</li>)}
+                </ol>
+                {c.code && (
+                  <div class="client__code">
+                    {c.file && <span class="client__file">{c.file}</span>}
+                    <pre><code set:html={highlight(c.code.text, c.code.lang)} /></pre>
+                  </div>
+                )}
+                {c.note && <p class="client__note">{c.note}</p>}
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- What an agent can do once connected. -->
+    <section id="tools" class="section section--tight agencies" aria-labelledby="tools-title">
+      <div class="container split">
+        <header class="section__header" data-reveal>
+          <p class="kicker" data-stagger>What agents can do</p>
+          <h2 id="tools-title" class="section__title" data-split>Read the brand. Suggest changes to a draft.</h2>
+          <p class="section__lead" data-stagger>
+            Agents sign in as you and see the design systems your account can read. Write tools change drafts only: publishing a release stays with people.
+          </p>
+          <ul class="prompts" data-stagger aria-label="Try asking">
+            {PROMPTS.map((p) => <li>{p}</li>)}
+          </ul>
+        </header>
+        <div class="tool-list" data-reveal>
+          <h3 class="tool-list__title" data-stagger>Read</h3>
+          <dl data-stagger>
+            {
+              READ_TOOLS.map(([name, what]) => (
+                <div>
+                  <dt>{name}</dt>
+                  <dd>{what}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <h3 class="tool-list__title" data-stagger>Write, to drafts</h3>
+          <dl data-stagger>
+            {
+              WRITE_TOOLS.map(([name, what]) => (
+                <div>
+                  <dt>{name}</dt>
+                  <dd>{what}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <PageFinale title="Give your agents the brand book." lead="Seven days free, no credit card. Agents are free on every plan.">
+      <a class="ui-button ui-button--primary ui-button--comfortable" href={`${APP}/sign-up`}>Start free trial</a>
+      <a class="ui-button ui-button--secondary ui-button--comfortable" href="/#pricing">See pricing</a>
+    </PageFinale>
+  </main>
+
+  <script>
+    import { mountReveal } from "../scripts/effects";
+    mountReveal();
+
+    // Copy the endpoint; the button says so for a moment.
+    for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy-button]")) {
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(button.dataset.copyText ?? "");
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Select and copy";
+        }
+        setTimeout(() => (button.textContent = "Copy"), 1600);
+      });
+    }
+  </script>
+</Layout>

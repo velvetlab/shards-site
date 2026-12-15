@@ -6,8 +6,8 @@
  */
 import Layout from "../layouts/Layout.astro";
 import SiteNav from "../components/SiteNav.astro";
-import SiteFooter from "../components/SiteFooter.astro";
-import Fx from "../components/bits/Fx";
+import PageHero from "../components/PageHero.astro";
+import PageFinale from "../components/PageFinale.astro";
 import { APP, PARTNER_MAIL, PRICE } from "../lib/site";
 
 const STEPS = [
@@ -78,29 +78,22 @@ const FAQ_SCHEMA = JSON.stringify({
 
   <main id="main">
     <!-- Opening: the promise to an agency, under the hero's violet dome. -->
-    <section class="page-hero grain" aria-labelledby="agencies-hero-title">
-      <div class="page-hero__sky" aria-hidden="true">
-        <Fx client:only="react" name="core" spot="agencies" className="page-hero__fx" />
+    <PageHero
+      kicker="For agencies"
+      title="Hand over a brand that"
+      accent="stays up to date."
+      lead="Give clients a living design system instead of a PDF. Their developers and AI tools use it from day one, and you keep working on it with them."
+    >
+      <div class="hero__actions">
+        <a class="ui-button ui-button--primary ui-button--comfortable" href={PARTNER_MAIL}>Become a partner</a>
+        <a class="ui-button ui-button--secondary ui-button--comfortable" href={`${APP}/sign-up`}>Try it on a client</a>
       </div>
-      <div class="container page-hero__inner">
-        <p class="eyebrow"><span class="eyebrow__dot"></span>For agencies</p>
-        <h1 id="agencies-hero-title" class="hero__title">
-          <span class="w" style="--i:0">Hand</span> <span class="w" style="--i:1">over</span> <span class="w" style="--i:2">a</span> <span class="w" style="--i:3">brand</span> <span class="w" style="--i:4">that</span> <em class="w" style="--i:5">stays</em> <em class="w" style="--i:6">up</em> <em class="w" style="--i:7">to</em> <em class="w" style="--i:8">date.</em>
-        </h1>
-        <p class="hero__lead">
-          Give clients a living design system instead of a PDF. Their developers and AI tools use it from day one, and you keep working on it with them.
-        </p>
-        <div class="hero__actions">
-          <a class="ui-button ui-button--primary ui-button--comfortable" href={PARTNER_MAIL}>Become a partner</a>
-          <a class="ui-button ui-button--secondary ui-button--comfortable" href={`${APP}/sign-up`}>Try it on a client</a>
-        </div>
-        <ul class="finale__facts hero__facts">
-          <li>No seats for your team</li>
-          <li>20% for 12 months</li>
-          <li>7-day free trial</li>
-        </ul>
-      </div>
-    </section>
+      <ul class="finale__facts hero__facts">
+        <li>No seats for your team</li>
+        <li>20% for 12 months</li>
+        <li>7-day free trial</li>
+      </ul>
+    </PageHero>
 
     <!-- The two handoffs. -->
     <section id="handoff" class="section" aria-labelledby="handoff-title">
@@ -222,17 +215,10 @@ const FAQ_SCHEMA = JSON.stringify({
     </section>
 
     <!-- Closing call and footer. -->
-    <section class="finale finale--plain grain" aria-labelledby="cta-title">
-      <div class="container finale__cta">
-        <h2 id="cta-title" class="cta__title" data-split>Make your next handoff a live brand.</h2>
-        <p class="finale__lead" data-reveal>Try it on a client's brand today, or write to us to join the partner program.</p>
-        <div class="hero__actions" data-reveal>
-          <a class="ui-button ui-button--primary ui-button--comfortable" href={PARTNER_MAIL}>Become a partner</a>
-          <a class="ui-button ui-button--secondary ui-button--comfortable" href={`${APP}/sign-up`}>Start free trial</a>
-        </div>
-      </div>
-      <SiteFooter />
-    </section>
+    <PageFinale title="Make your next handoff a live brand." lead="Try it on a client's brand today, or write to us to join the partner program.">
+      <a class="ui-button ui-button--primary ui-button--comfortable" href={PARTNER_MAIL}>Become a partner</a>
+      <a class="ui-button ui-button--secondary ui-button--comfortable" href={`${APP}/sign-up`}>Start free trial</a>
+    </PageFinale>
   </main>
 
   <script>

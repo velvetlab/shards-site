@@ -1,0 +1,245 @@
+---
+/**
+ * Customer story: Fourgreen. Every number and value here comes from Fourgreen's design system
+ * in Shards (fourgreen/fourgreen-brand): 36 tokens, 32 rules, the palette and the rules quoted.
+ * The author works at Fourgreen too, and the story says so.
+ */
+import Layout from "../../layouts/Layout.astro";
+import SiteNav from "../../components/SiteNav.astro";
+import PageHero from "../../components/PageHero.astro";
+import PageFinale from "../../components/PageFinale.astro";
+import { APP, AUTHOR } from "../../lib/site";
+
+const PUBLISHED = "2026-12-15";
+const PUBLISHED_LABEL = "15 December 2026";
+const initials = AUTHOR.name
+  .split(" ")
+  .map((p) => p[0])
+  .join("");
+
+const STATS = [
+  { n: "36", label: "tokens" },
+  { n: "11", label: "colors" },
+  { n: "5", label: "text styles" },
+  { n: "32", label: "rules" },
+];
+
+// Fourgreen's palette as it reads in Shards (names as in the manual).
+const PALETTE = [
+  {
+    group: "Brand",
+    colors: [
+      { name: "Petrolio", hex: "#1E4561", note: "Primary" },
+      { name: "Turchese", hex: "#30A2A3", note: "Gradient center" },
+      { name: "Acqua", hex: "#47B6A7", note: "Gradient end" },
+    ],
+  },
+  {
+    group: "Neutrals",
+    colors: [
+      { name: "Antracite", hex: "#1C252C", note: "Text and headings" },
+      { name: "Bianco sporco", hex: "#F3F5F4", note: "Backgrounds" },
+    ],
+  },
+  {
+    group: "Secondary",
+    colors: [
+      { name: "Blu oceano", hex: "#235F73", note: "Charts" },
+      { name: "Ottanio", hex: "#2C8E94", note: "Charts" },
+      { name: "Acqua chiaro", hex: "#9AD7CF", note: "Chart fills" },
+      { name: "Bruma", hex: "#DEF2EF", note: "Light fills" },
+      { name: "Ocra", hex: "#D9A23F", note: "Highlights, sparingly" },
+      { name: "Corallo", hex: "#DD6E55", note: "Critical values, sparingly" },
+    ],
+  },
+];
+
+// Three of the 32 rules, as written in Italian, with a translation.
+const RULES = [
+  {
+    kind: "do",
+    label: "Do",
+    it: "Rispetta le proporzioni di colore: 60 bianco sporco · 30 petrolio · 10 turchese e acqua",
+    en: "Keep the color split: 60 off-white, 30 Petrolio, 10 Turchese and Acqua.",
+  },
+  {
+    kind: "dont",
+    label: "Don't",
+    it: "Non usare il gradiente sui testi correnti",
+    en: "Don't use the gradient on body text.",
+  },
+  {
+    kind: "caution",
+    label: "Caution",
+    it: "Petrolio su acqua (4,1:1) solo per titoli, da 18 pt",
+    en: "Petrolio on Acqua (4.1:1): headings only, from 18 pt.",
+  },
+];
+
+const ARTICLE_SCHEMA = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "How Fourgreen moved its brand manual into Shards",
+  datePublished: PUBLISHED,
+  author: { "@type": "Person", name: AUTHOR.name },
+  publisher: { "@id": "https://shards.design/#organization", "@type": "Organization", name: "Shards" },
+  about: { "@type": "Organization", name: "Fourgreen" },
+  image: "https://shards.design/og/fourgreen.png",
+});
+---
+
+<Layout
+  title="How Fourgreen moved its brand manual into Shards · Customer story"
+  description="Fourgreen's new brand came as a PDF, a tokens file and a folder of logos. Here is how it became one source, 36 tokens and 32 rules, that its team and its AI tools read."
+  image="/og/fourgreen.png"
+  imageAlt="Customer story: Fourgreen"
+>
+  <script slot="head" type="application/ld+json" set:html={ARTICLE_SCHEMA} />
+  <SiteNav />
+
+  <main id="main">
+    <PageHero
+      kicker="Customer story · Fourgreen"
+      title="How Fourgreen moved its brand manual"
+      accent="into Shards."
+      lead="Fourgreen measures companies' carbon emissions, so precision is part of its brand. Its new manual came as a PDF, a tokens file and a folder of logos. This is how it became one source for its team and its AI tools."
+      size="article"
+    >
+      <p class="byline">
+        {
+          AUTHOR.photo ? (
+            <img class="byline__photo" src={AUTHOR.photo} alt="" width="40" height="40" />
+          ) : (
+            <span class="byline__photo" aria-hidden="true">
+              {initials}
+            </span>
+          )
+        }
+        <span><b>{AUTHOR.name}</b>{AUTHOR.role} · <time datetime={PUBLISHED}>{PUBLISHED_LABEL}</time></span>
+      </p>
+    </PageHero>
+
+    <article class="story">
+      <dl class="story__stats container" data-reveal>
+        {
+          STATS.map((s) => (
+            <div data-stagger>
+              <dt>{s.label}</dt>
+              <dd>{s.n}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <div class="prose container">
+        <p class="prose__aside">
+          A note before we start: I'm part of the Fourgreen team as well as the maker of Shards. That is why this story comes first: it's the brand I know from the inside.
+        </p>
+
+        <h2>About Fourgreen</h2>
+        <p>
+          Fourgreen is an Italian climate-tech company, founded in 2020. Its platform, MISURHO, helps companies and institutions measure, report and reduce their greenhouse-gas emissions, with engineers, data analysts and ESG consultants behind it. Its brand manual names three criteria for every choice it doesn't cover: precision, method and clarity.
+        </p>
+
+        <h2>The starting point</h2>
+        <p>
+          In 2026 Fourgreen's design studio delivered version 1.0 of its brand guidelines. The handoff was everything a good studio delivers: a brand guidelines PDF, a tokens file in the DTCG format, about 190 logo files in every version and format, a presentation template, a letterhead, an email signature and backgrounds for video calls.
+        </p>
+        <p>
+          All of it was right, and all of it lived in a folder. The people who opened the PDF had the brand. Anyone else, a developer or an AI tool, depended on someone copying the values across.
+        </p>
+
+        <h2>The import</h2>
+        <p>
+          We connected Claude to Shards over MCP and gave it the folder. It read the PDF and the tokens file side by side before writing anything, and one difference turned up: the tokens file set headings in Petrolio, while the manual, on page 31, says Antracite. The manual wins, so headings are Antracite in Shards.
+        </p>
+        <p>
+          Sizes for print, in points, became pixels, with the manual's own values kept in each token's description. The manual's instructions became 32 rules, each marked do, don't or caution: the logo's clear space and minimum sizes, the 60/30/10 color split, which text and background pairs pass and from which size, the type hierarchy, and how the letterhead, signature, slides and call backgrounds are laid out.
+        </p>
+      </div>
+
+      <!-- Three rules, as they read in Shards. -->
+      <figure class="container story__figure" data-reveal>
+        <ul class="art-rules story__rules">
+          {
+            RULES.map((r) => (
+              <li data-stagger>
+                <em class={r.kind}>{r.label}</em>
+                <span>
+                  <span lang="it">{r.it}</span>
+                  <small>{r.en}</small>
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+        <figcaption>Three of Fourgreen's 32 rules. They stay in Italian, the language of the manual, and agents read them as written.</figcaption>
+      </figure>
+
+      <!-- The palette, from the design system. -->
+      <figure class="container story__figure" data-reveal>
+        <div class="palette">
+          {
+            PALETTE.map((g) => (
+              <div class="palette__group" data-stagger>
+                <span class="palette__label">{g.group}</span>
+                <ul>
+                  {g.colors.map((c) => (
+                    <li>
+                      <i style={`background:${c.hex}`} />
+                      <b>{c.name}</b>
+                      <code>{c.hex}</code>
+                      <small>{c.note}</small>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+          <div class="palette__group palette__group--wide" data-stagger>
+            <span class="palette__label">Gradient · Petrolio 0% · Turchese 60% · Acqua 100%</span>
+            <i class="palette__gradient" style="background:linear-gradient(90deg,#1E4561 0%,#30A2A3 60%,#47B6A7 100%)"></i>
+          </div>
+        </div>
+        <figcaption>Fourgreen's palette in Shards. Type: Montserrat, from Thin 100 to Black 900, with Arial where Montserrat isn't available.</figcaption>
+      </figure>
+
+      <div class="prose container">
+        <h2>One source, three ways in</h2>
+        <p>
+          The brand now lives in one place, and everyone reads it the way that suits them. Developers export tokens.json and CSS variables. Anyone can read brand.md, the guidelines as plain text. And Claude, or any other AI tool the team connects, asks the MCP endpoint, so it gets the value and the rule that goes with it.
+        </p>
+      </div>
+
+      <div class="container story__figure" data-reveal>
+        <div class="terminal story__terminal">
+          <div class="terminal__bar" aria-hidden="true"><i></i><i></i><i></i><span>claude</span></div>
+          <pre><code><span class="t-line t-line--ask">Which color do I use for a critical value in a chart?</span>
+<span class="t-line t-dim">  shards · get_rules  topic=color</span>
+<span class="t-line">  color.secondary.corallo  <b class="t-swatch" style="background:#DD6E55"></b>#DD6E55</span>
+<span class="t-line t-warn">  Rule: Ocra e corallo solo in piccole quantità, per segnalare un dato.</span></code></pre>
+        </div>
+      </div>
+
+      <div class="prose container">
+        <h2>What's next</h2>
+        <p>
+          The logo library comes next, so every logo version sits next to its usage rules. Then the first release: a version that never changes, which the website and the agents can pin while the brand team keeps working on the draft.
+        </p>
+        <p>
+          A brand manual is a promise that everyone will use the same values. A PDF can keep that promise only for the people who open it. In Shards, the same promise reaches the developers and the AI tools too.
+        </p>
+      </div>
+    </article>
+
+    <PageFinale title="Start from the manual you already have." lead="Upload the PDF, keep what Shards finds, and connect your AI tools. Seven days free, no credit card.">
+      <a class="ui-button ui-button--primary ui-button--comfortable" href={`${APP}/sign-up`}>Start free trial</a>
+      <a class="ui-button ui-button--secondary ui-button--comfortable" href="/mcp">Connect an agent</a>
+    </PageFinale>
+  </main>
+
+  <script>
+    import { mountReveal } from "../../scripts/effects";
+    mountReveal();
+  </script>
+</Layout>

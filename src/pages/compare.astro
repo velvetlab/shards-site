@@ -1,0 +1,59 @@
+---
+/** /compare: every comparison page, each with the other product summed up fairly in one sentence. */
+import Layout from "../layouts/Layout.astro";
+import SiteNav from "../components/SiteNav.astro";
+import PageHero from "../components/PageHero.astro";
+import PageFinale from "../components/PageFinale.astro";
+import { CHECKED, COMPETITORS } from "../data/competitors";
+import { APP } from "../lib/site";
+---
+
+<Layout
+  title="Shards compared: Frontify, zeroheight, Supernova, Corebook and Standards"
+  description={`How Shards compares with other brand and design system tools on what they're built for, pricing and AI agents. Checked ${CHECKED}.`}
+  image="/og/compare.png"
+  imageAlt="Shards compared with other brand and design system tools"
+>
+  <SiteNav />
+
+  <main id="main">
+    <PageHero
+      kicker="Compare"
+      title="Shards and the"
+      accent="alternatives."
+      lead="Brand portals, design system docs, guideline sites: each tool is built for a different job. Here is what each one is for, and where Shards fits."
+    />
+
+    <section class="section section--tight" aria-label="Comparisons">
+      <div class="container">
+        <ul class="link-cards" data-reveal>
+          {
+            COMPETITORS.map((c) => (
+              <li data-stagger>
+                <a class="link-card" href={`/vs/${c.slug}`}>
+                  <span class="link-card__kicker">Shards vs</span>
+                  <span class="link-card__title">{c.name}</span>
+                  <span class="link-card__body">{c.summary}</span>
+                  <span class="link-card__more" aria-hidden="true">
+                    Read the comparison →
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="plans__note">Facts checked in {CHECKED} on each product's public pages, with sources on every page.</p>
+      </div>
+    </section>
+
+    <PageFinale title="Try it on your own brand." lead="Upload the PDF you already have. Seven days free, no credit card.">
+      <a class="ui-button ui-button--primary ui-button--comfortable" href={`${APP}/sign-up`}>Start free trial</a>
+      <a class="ui-button ui-button--secondary ui-button--comfortable" href="/agencies">For agencies</a>
+    </PageFinale>
+  </main>
+
+  <script>
+    import { mountReveal } from "../scripts/effects";
+    mountReveal();
+  </script>
+</Layout>
