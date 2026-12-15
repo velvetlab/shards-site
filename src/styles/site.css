@@ -1970,14 +1970,181 @@
     }
   }
 
+  /* Navigation: the page you are on reads as current. */
+  .site-nav__links a[aria-current="page"] {
+    color: var(--ui-color-text-primary);
+  }
+
+  /* Pricing switch: what yearly billing saves, inside the Yearly button. */
+  .plans__switch button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ui-space-2);
+  }
+  .plans__save {
+    padding: 0 6px;
+    border-radius: var(--ui-radius-full);
+    background: var(--ui-color-status-success-bg);
+    font: var(--ui-font-weight-medium) var(--ui-font-size-xs) / 18px var(--ui-font-family-sans);
+    color: var(--ui-color-status-success-text);
+  }
+
+  /*
+   * Inner pages (/agencies): a centered opening under the same violet dome as the hero,
+   * then the home page's sections (strip, split, faq, agencies__points) reused as they are.
+   */
+  .page-hero {
+    overflow: hidden;
+    text-align: center;
+  }
+  .page-hero__sky {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    z-index: -1;
+    width: min(1100px, 100%);
+    height: 520px;
+    translate: -50% 0;
+    pointer-events: none;
+    /* Faded on both sides and toward the copy, as the hero's sky is, so it has no edges. */
+    mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent), linear-gradient(180deg, #000 20%, transparent 70%);
+    mask-composite: intersect;
+  }
+  .page-hero__sky .page-hero__fx {
+    position: absolute;
+    inset: 0;
+    scale: 1 -1;
+    opacity: 0.7;
+  }
+  .page-hero__inner {
+    display: grid;
+    justify-items: center;
+    gap: var(--ui-space-6);
+    padding-block: clamp(96px, 13vw, 168px) clamp(64px, 8vw, 112px);
+  }
+  .page-hero .eyebrow {
+    justify-self: center;
+  }
+  .page-hero .hero__title {
+    max-width: 16ch;
+  }
+  .page-hero .hero__title em.w {
+    font-style: normal;
+  }
+  .page-hero .hero__lead {
+    max-width: 58ch;
+  }
+  .page-hero .hero__actions {
+    justify-content: center;
+  }
+  .page-hero .hero__facts.finale__facts {
+    justify-content: center;
+    margin-top: 0;
+  }
+
+  /* The two handoffs side by side: the usual PDF, muted; the one in Shards, lit like the Pro plan. */
+  .compare {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--ui-space-3);
+  }
+  .compare__card {
+    display: grid;
+    align-content: start;
+    gap: var(--ui-space-4);
+    padding: var(--ui-space-6);
+    border: var(--ui-border-width-hairline) solid var(--ui-color-border-hairline);
+    border-radius: var(--site-radius);
+    background: var(--site-card);
+  }
+  .compare__card--shards {
+    border-color: var(--ui-color-accent-border);
+    background:
+      radial-gradient(100% 60% at 50% 0%, color-mix(in srgb, var(--site-glow) calc(var(--site-glow-strength) * 35%), transparent), transparent 70%),
+      var(--site-card);
+  }
+  .compare__head {
+    display: flex;
+    align-items: center;
+    gap: var(--ui-space-3);
+    margin: 0;
+    font: var(--ui-font-weight-semibold) var(--ui-font-size-lg) / 1.2 var(--ui-font-family-sans);
+  }
+  .compare__file {
+    font: var(--ui-font-weight-medium) var(--ui-font-size-xs) / 1 var(--ui-font-family-mono);
+    color: var(--ui-color-text-secondary);
+  }
+  .compare__card--shards .compare__file {
+    color: var(--ui-color-text-accent);
+  }
+  .compare__list {
+    display: grid;
+    gap: var(--ui-space-3);
+    margin: 0;
+    padding: var(--ui-space-4) 0 0;
+    border-top: var(--ui-border-width-hairline) solid var(--ui-color-border-hairline);
+    list-style: none;
+  }
+  .compare__list li {
+    display: grid;
+    grid-template-columns: 16px 1fr;
+    gap: var(--ui-space-2);
+    font: var(--ui-typography-ui);
+    color: var(--ui-color-text-secondary);
+  }
+  .compare__card--shards .compare__list li {
+    color: var(--ui-color-text-primary);
+  }
+  /* A cross for what the PDF can't do, the plans' check for what Shards does. */
+  .compare__list li::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    margin-top: 2px;
+    background: var(--ui-color-text-secondary);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4.5 4.5 7 7m0-7-7 7' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .compare__card--shards .compare__list li::before {
+    background: var(--ui-color-text-accent);
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 8.5 3 3 6-7' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+
+  /* Steps without pictures: the number and the text carry the cell. */
+  .steps--text li {
+    grid-template-rows: auto 1fr;
+    padding-top: var(--ui-space-5);
+  }
+  .steps--text h3 {
+    display: grid;
+    gap: var(--ui-space-3);
+  }
+
+  /* The partner program: terms on the right, the ask on the left. */
+  .partner .agencies__inner .section__header {
+    position: sticky;
+    top: 96px;
+  }
+  .partner__note {
+    margin: 0;
+    font: var(--ui-typography-ui);
+    color: var(--ui-color-text-secondary);
+  }
+
+  /* An inner page's closing call: the finale without the dotted mark. */
+  .finale--plain .finale__cta {
+    padding-top: clamp(72px, 9vw, 112px);
+  }
+
   /* Smaller screens. */
   @media (width < 1024px) {
     .hero__inner,
     .split,
-    .agencies__inner {
+    .agencies__inner,
+    .compare {
       grid-template-columns: minmax(0, 1fr);
     }
-    .split .section__header {
+    .split .section__header,
+    .partner .agencies__inner .section__header {
       position: static;
     }
     .bento {

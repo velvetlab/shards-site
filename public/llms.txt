@@ -1,0 +1,35 @@
+# Shards
+
+> Shards is one place for a brand: colors, fonts, logos and the rules for using them. Designers edit it in the browser. Developers, marketing, agencies and AI tools all read the same published version, as DTCG tokens (tokens.json), CSS variables, brand.md or over MCP.
+
+Shards is made by Velvet Lab SComm in Brussels, Belgium. Contact: info@mail.shards.design.
+
+## Product
+
+- [Home](https://shards.design/): what Shards does, outputs, pricing and FAQ.
+- [For agencies](https://shards.design/agencies): client spaces, free seats for the agency team, and the partner program.
+
+## Key facts
+
+- Tokens and aliases in the W3C Design Tokens (DTCG) format; exact hex values are kept in every export.
+- Light, dark, web and social: themes and channels are separate switches inside one design system.
+- Guidelines with do's and don'ts stored as data, so AI agents read them word for word.
+- WCAG contrast checks on every text and background pair, with a fix from the brand's own palette.
+- Logo versions with usage rules; SVG and PNG export.
+- Drafts and releases: a published release never changes, so developers and agents can pin it.
+- PDF import: upload an existing brand manual and choose which colors, fonts, text styles and rules to keep.
+- Exports: tokens.json (DTCG), tokens.css (CSS variables), brand.md.
+
+## AI agents
+
+- One remote MCP endpoint: https://app.shards.design/mcp, with OAuth sign-in.
+- Works with tools that support remote MCP servers, including Claude, Claude Code, ChatGPT, Cursor, GitHub Copilot, Gemini CLI and Windsurf.
+- Claude Code: `claude mcp add --transport http shards https://app.shards.design/mcp`
+
+## Pricing
+
+- Trial: free for 7 days, no credit card, with PDF import, exports and MCP.
+- Pro: €29 per editor per month billed yearly (€35 billed monthly). Up to 25 viewers free, AI agents free.
+- Business: custom flat price, unlimited viewers.
+- Agencies: no seats for the agency's team; clients pay only for their own editors. Partners earn 20% of what a client they bring pays in the first 12 months, VAT excluded.
+- Prices exclude VAT.

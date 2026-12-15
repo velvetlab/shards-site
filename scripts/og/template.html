@@ -1,0 +1,232 @@
+<!doctype html>
+<!--
+  The share images (Open Graph / X cards) and the square logo, drawn with the site's own
+  fonts and colors. Regenerate after changing the copy, from the repository root:
+
+    google-chrome --headless --hide-scrollbars --window-size=1200,630 \
+      --screenshot=public/og/home.png "file://$PWD/scripts/og/template.html?page=home"
+    google-chrome --headless --hide-scrollbars --window-size=1200,630 \
+      --screenshot=public/og/agencies.png "file://$PWD/scripts/og/template.html?page=agencies"
+    google-chrome --headless --hide-scrollbars --window-size=512,512 \
+      --screenshot=public/logo.png "file://$PWD/scripts/og/template.html?page=logo"
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Shards share image</title>
+    <style>
+      @font-face {
+        font-family: "Geist";
+        src: url("../../public/fonts/Geist-Variable.woff2") format("woff2");
+        font-weight: 100 900;
+      }
+      @font-face {
+        font-family: "Geist Mono";
+        src: url("../../public/fonts/GeistMono-Variable.woff2") format("woff2");
+        font-weight: 100 900;
+      }
+      /* The app's dark tokens (src/shared/app.tokens.css). */
+      :root {
+        --canvas: #0e1012;
+        --raised: #141619;
+        --hairline: #2f3236;
+        --text: #e9eef6;
+        --text-2: #b3bac2;
+        --violet-9: #6e56cf;
+        --violet-11: #baa7ff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: var(--canvas);
+        color: var(--text);
+        font-family: "Geist", system-ui, sans-serif;
+      }
+      .card {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        padding: 64px 72px;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        isolation: isolate;
+        overflow: hidden;
+      }
+      /* The violet light from the top edge, as in the hero, over a field of dots. */
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        background: radial-gradient(circle at 1px 1px, #2f3236 1px, transparent 0) 0 0 / 22px 22px;
+        mask: linear-gradient(180deg, #000 0%, transparent 75%);
+      }
+      .card::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: -340px;
+        z-index: -1;
+        width: 1100px;
+        height: 620px;
+        translate: -50% 0;
+        background: radial-gradient(closest-side, rgb(110 86 207 / 0.55), rgb(110 86 207 / 0.12) 60%, transparent);
+        filter: blur(20px);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 34px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      .main {
+        align-self: center;
+        display: grid;
+        gap: 22px;
+      }
+      .kicker {
+        margin: 0;
+        font: 500 20px/1 "Geist Mono", monospace;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--violet-11);
+      }
+      h1 {
+        margin: 0;
+        max-width: 15ch;
+        font-size: 92px;
+        font-weight: 600;
+        line-height: 0.98;
+        letter-spacing: -0.045em;
+      }
+      h1 em {
+        font-style: normal;
+        background: linear-gradient(180deg, var(--violet-11) 20%, var(--violet-9));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .page-agencies h1 {
+        max-width: 17ch;
+        font-size: 78px;
+      }
+      .lead {
+        margin: 0;
+        max-width: 46ch;
+        font-size: 27px;
+        line-height: 1.4;
+        color: var(--text-2);
+      }
+      .chips {
+        display: flex;
+        gap: 12px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .chips li {
+        padding: 10px 16px;
+        border: 1px solid var(--hairline);
+        border-radius: 999px;
+        background: var(--raised);
+        font: 500 20px/1 "Geist Mono", monospace;
+        color: var(--text-2);
+      }
+      .chips li b {
+        font-weight: 500;
+        color: var(--violet-11);
+      }
+      .url {
+        position: absolute;
+        right: 72px;
+        bottom: 72px;
+        font: 500 20px/1 "Geist Mono", monospace;
+        color: var(--text-2);
+      }
+      /* The square logo: the mark alone, ink on white. */
+      .page-logo,
+      .page-logo body {
+        width: 512px;
+        height: 512px;
+        background: #fff;
+      }
+      .logo {
+        display: grid;
+        place-items: center;
+        width: 512px;
+        height: 512px;
+        color: #191c20;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card" data-page="home agencies">
+      <div class="brand">
+        <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true">
+          <defs>
+            <mask id="faces" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+              <path d="M12.6 1.6 8.1 6.9 7 22.2Z" fill="#9a9a9a" stroke="#9a9a9a" stroke-width="1.6" stroke-linejoin="round" />
+              <path d="M12.6 1.6 17 8.3 7 22.2Z" fill="#fff" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" />
+            </mask>
+          </defs>
+          <rect width="24" height="24" fill="currentColor" mask="url(#faces)" />
+        </svg>
+        shards
+      </div>
+
+      <div class="main" data-page="home">
+        <h1>One brand for <em>people</em> and <em>AI.</em></h1>
+        <p class="lead">Colors, fonts, logos and rules in one place, for your team, your developers and your AI tools.</p>
+      </div>
+      <div class="main" data-page="agencies">
+        <p class="kicker">For agencies</p>
+        <h1>Hand over a brand that <em>stays up to date.</em></h1>
+        <p class="lead">A living design system instead of a PDF. Your team works free in every client space.</p>
+      </div>
+
+      <ul class="chips" data-page="home">
+        <li><b>tokens</b>.json</li>
+        <li><b>tokens</b>.css</li>
+        <li><b>brand</b>.md</li>
+        <li><b>MCP</b></li>
+      </ul>
+      <ul class="chips" data-page="agencies">
+        <li>No seats for your team</li>
+        <li><b>20%</b> for 12 months</li>
+      </ul>
+      <span class="url">shards.design</span>
+    </div>
+
+    <div class="logo" data-page="logo">
+      <svg width="360" height="360" viewBox="0 0 24 24" aria-hidden="true">
+        <defs>
+          <mask id="faces-logo" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+            <path d="M12.6 1.6 8.1 6.9 7 22.2Z" fill="#9a9a9a" stroke="#9a9a9a" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M12.6 1.6 17 8.3 7 22.2Z" fill="#fff" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" />
+          </mask>
+        </defs>
+        <rect width="24" height="24" fill="currentColor" mask="url(#faces-logo)" />
+      </svg>
+    </div>
+
+    <script>
+      // ?page=home | agencies | logo: show only the blocks for that page.
+      const page = new URLSearchParams(location.search).get("page") || "home";
+      document.documentElement.classList.add(`page-${page}`);
+      for (const el of document.querySelectorAll("[data-page]")) {
+        el.hidden = !el.dataset.page.split(" ").includes(page);
+      }
+    </script>
+  </body>
+</html>

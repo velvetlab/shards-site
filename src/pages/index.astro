@@ -2,6 +2,8 @@
 import Layout from "../layouts/Layout.astro";
 import Mark from "../components/Mark.astro";
 import HeroFlow from "../components/HeroFlow.astro";
+import SiteNav from "../components/SiteNav.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 import Fx from "../components/bits/Fx";
 import { highlight, type Lang } from "../lib/highlight";
 import claudeLogo from "../icons/claude-color.svg?raw";
@@ -11,10 +13,7 @@ import cursorLogo from "../icons/cursor.svg?raw";
 import copilotLogo from "../icons/githubcopilot.svg?raw";
 import geminiLogo from "../icons/gemini-color.svg?raw";
 import windsurfLogo from "../icons/windsurf.svg?raw";
-
-const APP = "https://app.shards.design";
-const INFO_EMAIL = "info@mail.shards.design";
-const PARTNER_MAIL = `mailto:${INFO_EMAIL}?subject=Shards%20partner%20program`;
+import { APP, INFO_EMAIL, PRICE, YEARLY_SAVING } from "../lib/site";
 
 // The output samples, in the shape Shards exports them, highlighted at build time.
 const CODE: { name: string; lang: Lang; code: string }[] = [
@@ -142,7 +141,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "How much does it cost?",
-    a: "You pay for the people who edit. Pro is €29 per editor per month, billed yearly, with up to 25 viewers and AI agents free. There is a 7-day free trial with no credit card.",
+    a: `You pay for the people who edit. Pro is €${PRICE.yearly} per editor per month, billed yearly, with up to 25 viewers and AI agents free. There is a 7-day free trial with no credit card.`,
   },
   {
     q: "Can an agency manage several clients?",
@@ -154,36 +153,46 @@ const FAQ_SCHEMA = JSON.stringify({
   "@type": "FAQPage",
   mainEntity: FAQ.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
 });
+
+// Who makes Shards and what it is, for search and answer engines: the company, then the product and its prices.
+const SITE_SCHEMA = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://shards.design/#organization",
+      name: "Shards",
+      legalName: "Velvet Lab SComm",
+      url: "https://shards.design/",
+      logo: "https://shards.design/logo.png",
+      email: INFO_EMAIL,
+      address: { "@type": "PostalAddress", addressLocality: "Brussels", addressCountry: "BE" },
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: "Shards",
+      url: "https://shards.design/",
+      applicationCategory: "DesignApplication",
+      operatingSystem: "Web",
+      description:
+        "One place for a brand's colors, fonts, logos and usage rules. Designers edit it; developers export DTCG tokens, CSS and brand.md; AI agents read it over MCP.",
+      publisher: { "@id": "https://shards.design/#organization" },
+      offers: [
+        { "@type": "Offer", name: "Trial", price: "0", priceCurrency: "EUR", description: "7 days, no credit card." },
+        { "@type": "Offer", name: "Pro, billed yearly", price: String(PRICE.yearly), priceCurrency: "EUR", description: "Per editor per month, excluding VAT." },
+        { "@type": "Offer", name: "Pro, billed monthly", price: String(PRICE.monthly), priceCurrency: "EUR", description: "Per editor per month, excluding VAT." },
+      ],
+    },
+  ],
+});
 ---
 
 <Layout
   title="Shards: one brand source for humans and AI agents"
   description="Keep your colors, type, logos and brand rules in one place. Your team and your agency edit them, developers export CSS and JSON, and AI agents read them over MCP."
 >
-  <a class="site-skip" href="#main">Skip to content</a>
-
-  <header class="site-nav">
-    <div class="site-nav__inner">
-      <a class="site-brand" href="/" aria-label="Shards, home">
-        <Mark size={22} />
-        shards
-      </a>
-      <nav class="site-nav__links" aria-label="Sections">
-        <a href="#product">Platform</a>
-        <a href="#agents">AI agents</a>
-        <a href="#agencies">Agencies</a>
-        <a href="#pricing">Pricing</a>
-      </nav>
-      <div class="site-nav__actions">
-        <button class="site-theme ui-button ui-button--ghost ui-button--icon" type="button" aria-label="Switch to light theme" data-theme-toggle>
-          <svg class="site-theme__sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
-          <svg class="site-theme__moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg>
-        </button>
-        <a class="ui-button ui-button--ghost" href={`${APP}/sign-in`}>Sign in</a>
-        <a class="ui-button ui-button--primary" href={`${APP}/sign-up`}>Get started</a>
-      </div>
-    </div>
-  </header>
+  <script slot="head" type="application/ld+json" set:html={SITE_SCHEMA} />
+  <SiteNav />
 
   <main id="main">
     <!-- Hero: the copy on the left, the app's flow chart on a field of dots on the right. -->
@@ -499,7 +508,7 @@ const FAQ_SCHEMA = JSON.stringify({
             Deliver a design system instead of a PDF. Your client's developers and agents use it from day one, and you keep working on it together.
           </p>
           <div class="hero__actions" data-stagger>
-            <a class="ui-button ui-button--primary ui-button--comfortable" href={PARTNER_MAIL}>Become a partner</a>
+            <a class="ui-button ui-button--primary ui-button--comfortable" href="/agencies">See the partner program</a>
             <a class="ui-button ui-button--ghost ui-button--comfortable" href={`${APP}/sign-up`}>Try it on a client</a>
           </div>
         </header>
@@ -533,7 +542,7 @@ const FAQ_SCHEMA = JSON.stringify({
         </header>
         <div class="plans" data-billing="yearly" data-reveal>
           <div class="plans__switch art-seg" role="group" aria-label="Billing period" data-stagger>
-            <button type="button" data-period="yearly" aria-pressed="true">Yearly</button>
+            <button type="button" data-period="yearly" aria-pressed="true">Yearly <span class="plans__save">Save {YEARLY_SAVING}%</span></button>
             <button type="button" data-period="monthly" aria-pressed="false">Monthly</button>
           </div>
           <article class="plan" data-stagger>
@@ -550,7 +559,7 @@ const FAQ_SCHEMA = JSON.stringify({
           <article class="plan plan--pro" data-stagger>
             <h3 class="plan__name">Pro <em>Most teams</em></h3>
             <p class="plan__price">
-              <b><span data-price-yearly>€29</span><span data-price-monthly>€35</span></b>
+              <b><span data-price-yearly>€{PRICE.yearly}</span><span data-price-monthly>€{PRICE.monthly}</span></b>
               <span>per editor / month<span data-price-yearly>, billed yearly</span></span>
             </p>
             <p class="plan__lead">For brand teams and their agencies.</p>
@@ -575,7 +584,7 @@ const FAQ_SCHEMA = JSON.stringify({
           </article>
         </div>
         <p class="plans__note" data-reveal>
-          Prices exclude VAT. Agencies: see the <a href={PARTNER_MAIL}>partner program</a>.
+          Prices exclude VAT. Agencies: see the <a href="/agencies#partner">partner program</a>.
         </p>
       </div>
     </section>
@@ -649,7 +658,7 @@ const FAQ_SCHEMA = JSON.stringify({
         <p class="finale__lead" data-reveal>Start from scratch or from the manual you already have.</p>
         <div class="hero__actions" data-reveal>
           <a class="ui-button ui-button--primary ui-button--comfortable" href={`${APP}/sign-up`}>Start free trial</a>
-          <a class="ui-button ui-button--secondary ui-button--comfortable" href={PARTNER_MAIL}>For agencies</a>
+          <a class="ui-button ui-button--secondary ui-button--comfortable" href="/agencies">For agencies</a>
         </div>
         <ul class="finale__facts" data-reveal>
           <li data-stagger>7-day free trial</li>
@@ -658,39 +667,7 @@ const FAQ_SCHEMA = JSON.stringify({
         </ul>
       </div>
 
-      <footer class="site-footer">
-        <div class="container site-footer__grid">
-          <div class="site-footer__brand">
-            <p class="site-brand"><Mark size={18} />shards</p>
-            <p>One brand source for humans and AI agents.</p>
-          </div>
-          <nav aria-label="Product">
-            <h3>Product</h3>
-            <a href="#product">Features</a>
-            <a href="#agents">AI agents</a>
-            <a href="#onboarding">Onboarding</a>
-            <a href="#pricing">Pricing</a>
-            <a href="#faq">FAQ</a>
-          </nav>
-          <nav aria-label="Agencies">
-            <h3>Agencies</h3>
-            <a href="#agencies">Why Shards</a>
-            <a href={PARTNER_MAIL}>Partner program</a>
-            <a href={`mailto:${INFO_EMAIL}`}>Contact</a>
-          </nav>
-          <nav aria-label="Legal">
-            <h3>Legal</h3>
-            <a href={`${APP}/legal/terms`}>Terms</a>
-            <a href={`${APP}/legal/privacy`}>Privacy</a>
-            <a href={`${APP}/legal/cookies`}>Cookies</a>
-          </nav>
-        </div>
-        <div class="container site-footer__bottom">
-          <p>© {new Date().getFullYear()} Velvet Lab SComm · Brussels</p>
-          <a href={`mailto:${INFO_EMAIL}`}>{INFO_EMAIL}</a>
-        </div>
-        <p class="site-footer__word" aria-hidden="true">shards</p>
-      </footer>
+      <SiteFooter />
     </section>
   </main>
 
@@ -705,19 +682,6 @@ const FAQ_SCHEMA = JSON.stringify({
     mountSpotlight();
     mountTyper();
     mountBilling();
-
-    // Theme switch: the app's own attribute, kept between visits.
-    const root = document.documentElement;
-    const toggle = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
-    const label = () => toggle?.setAttribute("aria-label", root.dataset.uiTheme === "dark" ? "Switch to light theme" : "Switch to dark theme");
-    label();
-    toggle?.addEventListener("click", () => {
-      root.dataset.uiTheme = root.dataset.uiTheme === "dark" ? "light" : "dark";
-      try {
-        localStorage.setItem("shards-site-theme", root.dataset.uiTheme);
-      } catch {}
-      label();
-    });
 
     // Axes demo: two independent switches, one preview.
     for (const demo of document.querySelectorAll<HTMLElement>("[data-axes]")) {

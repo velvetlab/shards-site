@@ -1,0 +1,39 @@
+---
+/** The footer, the same on every page. It sits inside each page's closing section (.finale), under its call to action. */
+import Mark from "./Mark.astro";
+import { APP, INFO_EMAIL } from "../lib/site";
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <p class="site-brand"><Mark size={18} />shards</p>
+      <p>One brand source for humans and AI agents. Made in Brussels.</p>
+    </div>
+    <nav aria-label="Product">
+      <h3>Product</h3>
+      <a href="/#product">Features</a>
+      <a href="/#agents">AI agents</a>
+      <a href="/#onboarding">Onboarding</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <nav aria-label="Agencies">
+      <h3>Agencies</h3>
+      <a href="/agencies">Why Shards</a>
+      <a href="/agencies#partner">Partner program</a>
+      <a href={`mailto:${INFO_EMAIL}`}>Contact</a>
+    </nav>
+    <nav aria-label="Legal">
+      <h3>Legal</h3>
+      <a href={`${APP}/legal/terms`}>Terms</a>
+      <a href={`${APP}/legal/privacy`}>Privacy</a>
+      <a href={`${APP}/legal/cookies`}>Cookies</a>
+    </nav>
+  </div>
+  <div class="container site-footer__bottom">
+    <p>© {new Date().getFullYear()} Velvet Lab SComm · Brussels, Belgium</p>
+    <a href={`mailto:${INFO_EMAIL}`}>{INFO_EMAIL}</a>
+  </div>
+  <p class="site-footer__word" aria-hidden="true">shards</p>
+</footer>
