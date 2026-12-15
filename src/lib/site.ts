@@ -23,6 +23,13 @@ export const AUTHOR: { name: string; role: string; photo?: string } = {
 /** The free trial, in days: the app's TRIAL_DAYS (lib/billing/plans.ts in the app repo). */
 export const TRIAL_DAYS = 14;
 
+/**
+ * Founding price: the first customers keep today's Pro price for as long as their
+ * subscription runs without interruption (Terms, section 6). In Stripe these are the
+ * prices with lookup keys pro_monthly / pro_yearly and metadata founding=true.
+ */
+export const FOUNDING_CUSTOMERS = 100;
+
 /** Who sells Shards, as the app's legal pages name it (lib/legal/entity.ts in the app repo). */
 export const COMPANY = {
   name: "Velvet Lab SComm",

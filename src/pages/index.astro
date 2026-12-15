@@ -13,7 +13,7 @@ import cursorLogo from "../icons/cursor.svg?raw";
 import copilotLogo from "../icons/githubcopilot.svg?raw";
 import geminiLogo from "../icons/gemini-color.svg?raw";
 import windsurfLogo from "../icons/windsurf.svg?raw";
-import { APP, COMPANY, INFO_EMAIL, LEGAL, PRICE, TRIAL_DAYS, YEARLY_SAVING } from "../lib/site";
+import { APP, COMPANY, FOUNDING_CUSTOMERS, INFO_EMAIL, LEGAL, PRICE, TRIAL_DAYS, YEARLY_SAVING } from "../lib/site";
 
 // The output samples, in the shape Shards exports them, highlighted at build time.
 const CODE: { name: string; lang: Lang; code: string }[] = [
@@ -145,7 +145,11 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "What happens when the trial ends, and can I cancel?",
-    a: `The trial lasts ${TRIAL_DAYS} days and needs no card. If you don't subscribe, the organization is paused: nothing is deleted, and an owner can subscribe at any time to open it again. Subscriptions renew monthly or yearly until you cancel, which you can do at any time from Billing; the plan stays on until the end of the paid period. Fees already paid are not refunded, except where the law requires it. The Terms of Service have the details.`,
+    a: `The trial lasts ${TRIAL_DAYS} days and needs no card. If you don't subscribe, the organization is paused: nothing is deleted, and an owner can subscribe at any time to open it again. Subscriptions renew monthly or yearly until you cancel, which you can do at any time from Billing; the plan stays on until the end of the paid period. You can also switch between monthly and yearly billing there: moving to yearly applies at once, with credit for the unused month; moving to monthly applies at the next renewal. Fees already paid are not refunded, except where the law requires it. The Terms of Service have the details.`,
+  },
+  {
+    q: "What is the founding price?",
+    a: `The first ${FOUNDING_CUSTOMERS} customers keep today's Pro price, €${PRICE.yearly} per editor per month billed yearly or €${PRICE.monthly} monthly, for as long as their subscription runs without interruption, even if prices go up later.`,
   },
   {
     q: "Where is my data stored?",
@@ -596,13 +600,14 @@ const SITE_SCHEMA = JSON.stringify({
               <b><span data-price-yearly>€{PRICE.yearly}</span><span data-price-monthly>€{PRICE.monthly}</span></b>
               <span>per editor / month<span data-price-yearly>, billed yearly</span></span>
             </p>
-            <p class="plan__lead">For brand teams and their agencies.</p>
+            <p class="plan__lead">For brand teams and their agencies. Founding price, locked for the first {FOUNDING_CUSTOMERS} customers.</p>
             <a class="ui-button ui-button--primary ui-button--comfortable" href={`${APP}/sign-up`}>Start free trial</a>
             <ul class="plan__list">
               <li>Up to 25 viewers, free</li>
               <li>AI agents free</li>
               <li>Themes, channels and releases</li>
               <li>Unlimited API and MCP during the beta (fair use)</li>
+              <li>Switch between monthly and yearly anytime</li>
             </ul>
           </article>
           <article class="plan" data-stagger>

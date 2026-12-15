@@ -35,6 +35,7 @@ Shards is made by Velvet Lab SComm (Rue de Laeken 119A, 1000 Brussels, Belgium; 
 - Trial: free for 14 days, no credit card, with PDF import, exports and MCP. Without a subscription the organization is paused, nothing deleted.
 - Cancel anytime from Billing; the plan runs to the end of the paid period. Fees already paid are not refunded, except where the law requires it. Terms: https://app.shards.design/legal/terms
 - Pro: €29 per editor per month billed yearly (€35 billed monthly). Up to 25 viewers free, AI agents free.
+- Founding price: the first 100 customers keep the Pro price for as long as their subscription runs without interruption. Monthly and yearly billing can be switched anytime from Billing.
 - Business: custom flat price, unlimited viewers.
 - Agencies: no seats for the agency's team; clients pay only for their own editors. Partners earn 20% of what a client they bring pays in the first 12 months, VAT excluded.
 - Prices exclude VAT.
